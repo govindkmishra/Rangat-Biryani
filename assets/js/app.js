@@ -51,9 +51,8 @@
       '<article class="card' + (compact ? " mini" : "") + '" data-id="' + item.id + '" data-q="' + q + '">' +
         pictureHTML(item) +
         (item.tag ? '<div class="flags"><span class="flag ' + flagClass(item.tag) + '">' + item.tag + "</span></div>" : "") +
-        '<span class="mark' + (item.veg ? " veg" : "") + '" title="' + (item.veg ? "Vegetarian" : "Non-vegetarian") + '"></span>' +
         '<div class="body">' +
-          "<h3>" + item.name + "</h3>" +
+          "<h3><span class=\"mark" + (item.veg ? " veg" : "") + "\" title=\"" + (item.veg ? "Vegetarian" : "Non-vegetarian") + "\"></span>" + item.name + "</h3>" +
           (item.desc ? '<p class="desc">' + item.desc + "</p>" : "") +
           (item.note ? '<p class="desc">' + item.note + "</p>" : "") +
           '<div class="foot">' +
@@ -72,7 +71,9 @@
 
   function renderMenu() {
     var grid = el("grid");
-    var sections = activeTab === "all" ? MENU.sections : MENU.sections.filter(function (s) { return s.id === activeTab; });
+    /* Add-ons are an upsell, not a browse category — they only surface at checkout. */
+    var browsable = MENU.sections.filter(function (s) { return s.id !== "addons"; });
+    var sections = activeTab === "all" ? browsable : browsable.filter(function (s) { return s.id === activeTab; });
     grid.innerHTML = sections.map(function (s) {
       var head =
         '<div class="rule"><span class="txt">' + s.name + "</span>" +
@@ -142,6 +143,7 @@
       el("totals").style.display = "none";
       el("place").style.display = "none";
       el("cartNote").style.display = "none";
+      el("cartAddons").innerHTML = "";
       return;
     }
 
@@ -170,6 +172,7 @@
     el("totals").style.display = "flex";
     el("place").style.display = "flex";
     el("cartNote").style.display = "block";
+    renderCartAddons();
     el("sub").textContent = money(sub);
     el("grand").textContent = money(sub);
     el("minNote").textContent = sub >= 199
@@ -183,6 +186,8 @@
     subtotal: subtotal,
     count: count,
     money: money,
+    addById: function (id) { inc(id); },
+    removeById: function (id) { dec(id); },
     clearCart: function () {
       Object.keys(cart).forEach(function (k) { delete cart[k]; });
       save();
@@ -194,6 +199,45 @@
       syncCart();
     }
   };
+
+  /* Add-ons live only in the cart and at checkout, never in the browse menu. */
+  function renderCartAddons() {
+    var host = el("cartAddons");
+    if (!host) return;
+    var sec = null;
+    MENU.sections.forEach(function (s) { if (s.id === "addons") sec = s; });
+    if (!sec) { host.innerHTML = ""; return; }
+
+    host.innerHTML =
+      '<div class="addons">' +
+        '<div class="addons-h"><b>Add-Ons</b><span>' + sec.items.length + ' items</span></div>' +
+        '<ul class="addon-list">' + sec.items.map(function (i) {
+          var q = cart[i.id] ? cart[i.id].qty : 0;
+          return '<li class="addon-li' + (q ? " has" : "") + '" data-id="' + i.id + '">' +
+            (i.img
+              ? '<img src="' + i.img + '" alt="" loading="lazy" decoding="async" />'
+              : '<span class="addon-ph"></span>') +
+            '<span class="addon-txt"><span class="addon-n">' + i.name + "</span>" +
+              (i.note ? '<span class="addon-note">' + i.note + "</span>" : "") + "</span>" +
+            '<span class="addon-p">' + money(i.price) + "</span>" +
+            (q
+              ? '<span class="addon-step">' +
+                  '<button data-cadec="' + i.id + '" aria-label="Remove one ' + i.name + '">−</button>' +
+                  '<span class="addon-q">' + q + "</span>" +
+                  '<button data-caadd="' + i.id + '" aria-label="Add another ' + i.name + '">+</button>' +
+                "</span>"
+              : '<button class="addon-add" data-caadd="' + i.id + '" aria-label="Add ' + i.name + '">Add</button>') +
+          "</li>";
+        }).join("") + "</ul>" +
+      "</div>";
+
+    host.querySelectorAll("[data-caadd]").forEach(function (b) {
+      b.addEventListener("click", function () { inc(b.getAttribute("data-caadd")); });
+    });
+    host.querySelectorAll("[data-cadec]").forEach(function (b) {
+      b.addEventListener("click", function () { dec(b.getAttribute("data-cadec")); });
+    });
+  }
 
   /* ---------- drawer + checkout ---------- */
   var drawer = el("drawer"), modal = el("modal");
@@ -213,6 +257,60 @@
     drawer.classList.remove("open");
     window.RangatCheckout.open();
   });
+
+  /* ---------- hero carousel ---------- */
+  (function () {
+    var slides = [].slice.call(document.querySelectorAll("#slides .slide"));
+    if (slides.length < 2) return;
+    var dotsBox = el("slideDots"), idx = 0, timer = null;
+    var DWELL = 6000;
+
+    dotsBox.innerHTML = slides.map(function (s, i) {
+      return '<button class="dot' + (i ? "" : " on") + '" data-dot="' + i + '" role="tab" aria-label="Slide ' + (i + 1) + '"></button>';
+    }).join("");
+    var dots = [].slice.call(dotsBox.children);
+
+    var heroEl = document.getElementById("top");
+    function show(n) {
+      idx = (n + slides.length) % slides.length;
+      slides.forEach(function (s, i) { s.classList.toggle("on", i === idx); });
+      dots.forEach(function (d, i) { d.classList.toggle("on", i === idx); });
+      heroEl.classList.toggle("editorial", !slides[idx].classList.contains("banner"));
+    }
+    function go(n) { show(n); restart(); }
+    function restart() {
+      clearInterval(timer);
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        timer = setInterval(function () { show(idx + 1); }, DWELL);
+      }
+    }
+
+    el("slidePrev").addEventListener("click", function () { go(idx - 1); });
+    el("slideNext").addEventListener("click", function () { go(idx + 1); });
+    dots.forEach(function (d) {
+      d.addEventListener("click", function () { go(+d.getAttribute("data-dot")); });
+    });
+
+    var host = el("slides");
+    host.addEventListener("mouseenter", function () { clearInterval(timer); });
+    host.addEventListener("mouseleave", restart);
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) clearInterval(timer); else restart();
+    });
+
+    /* swipe */
+    var x0 = null;
+    host.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    host.addEventListener("touchend", function (e) {
+      if (x0 == null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 45) go(dx < 0 ? idx + 1 : idx - 1);
+      x0 = null;
+    }, { passive: true });
+
+    show(0);
+    restart();
+  })();
 
   /* ---------- tabs ---------- */
   var tabsEl = el("tabs"), tPrev = el("tabPrev"), tNext = el("tabNext");

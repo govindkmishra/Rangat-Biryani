@@ -8,7 +8,7 @@
   function el(id) { return document.getElementById(id); }
   var money = A.money, esc = A.esc, toast = A.toast;
 
-  var step = 1;                 // 1 address · 2 offer · 3 review · 4 done
+  var step = 1;                 // 1 address · 2 review · 3 offer · 4 done
   var chosenAddr = null;
   var delivery = null;
   var offer = null;
@@ -51,7 +51,7 @@
 
   /* ---------------- render ---------------- */
   function render() {
-    var labels = ["Address", "Offer", "Review", "Done"];
+    var labels = ["Address", "Review", "Offer", "Done"];
     var rail = labels.map(function (l, i) {
       var n = i + 1;
       return '<span class="ck-step' + (step === n ? " on" : step > n ? " done" : "") + '">' +
@@ -60,8 +60,8 @@
 
     var body =
       step === 1 ? stepAddress() :
-      step === 2 ? stepOffer() :
-      step === 3 ? stepReview() : stepDone();
+      step === 2 ? stepReview() :
+      step === 3 ? stepOffer() : stepDone();
 
     el("ckOvl").innerHTML =
       '<div class="scrim" data-xck></div>' +
@@ -69,8 +69,7 @@
         '<button class="x" data-xck aria-label="Close">✕</button>' +
         '<div class="ck-rail">' + rail + "</div>" +
         '<div class="ck-body">' + body + "</div>" +
-        (step < 4 ? '<div class="ck-bar">' + bar() + "</div>" : "") +
-      "</div>";
+        (step < 4 ? '<div class="ck-bar">' + bar() + "</div>" : "") +      "</div>";
 
     el("ckOvl").querySelectorAll("[data-xck]").forEach(function (b) {
       b.addEventListener("click", close);
@@ -97,6 +96,41 @@
   }
 
   /* ---- step 1: address + location ---- */
+  var addonsOpen = false;
+  function addonStrip() {
+    var sec = null;
+    window.RANGAT_MENU.sections.forEach(function (s) { if (s.id === "addons") sec = s; });
+    if (!sec) return "";
+    var c = window.Rangat.cart;
+    var added = sec.items.filter(function (i) { return c[i.id] && c[i.id].qty; });
+    var list = addonsOpen ? sec.items : added;
+    var hidden = sec.items.length - list.length;
+    return '<div class="addons">' +
+        '<div class="addons-h"><b>Add-Ons</b><span>' +
+          (added.length ? added.length + (added.length === 1 ? ' added' : ' added') : 'None added yet') + '</span></div>' +
+        (list.length ? '<ul class="addon-list">' + list.map(function (i) {
+          var q = c[i.id] ? c[i.id].qty : 0;
+          return '<li class="addon-li' + (q ? " has" : "") + '" data-addon="' + i.id + '">' +
+            (i.img ? '<img src="' + i.img + '" alt="" loading="lazy" decoding="async" />' : '<span class="addon-ph"></span>') +
+            '<span class="addon-txt"><span class="addon-n">' + esc(i.name) + "</span>" +
+              (i.note ? '<span class="addon-note">' + esc(i.note) + "</span>" : "") + "</span>" +
+            '<span class="addon-p">' + money(i.price) + "</span>" +
+            (q
+              ? '<span class="addon-step">' +
+                  '<button data-adec="' + i.id + '" aria-label="Remove one ' + esc(i.name) + '">−</button>' +
+                  '<span class="addon-q">' + q + "</span>" +
+                  '<button data-aadd="' + i.id + '" aria-label="Add another ' + esc(i.name) + '">+</button>' +
+                "</span>"
+              : '<button class="addon-add" data-aadd="' + i.id + '" aria-label="Add ' + esc(i.name) + '">Add</button>') +
+          "</li>";
+        }).join("") + "</ul>" : "") +
+        (hidden
+          ? '<button class="addon-more" id="ckAddonsMore">+ Show ' + (added.length ? 'more add-ons' : 'add-ons') + ' (' + hidden + ')</button>'
+          : (addonsOpen && sec.items.length > added.length
+              ? '<button class="addon-more" id="ckAddonsMore">Show less</button>' : "")) +
+      "</div>";
+  }
+
   function stepAddress() {
     var acc = S.current();
     var saved = acc.addresses.map(function (a) {
@@ -134,7 +168,7 @@
         ? '<div class="ck-warn">' + esc(delivery.note) + "</div>" : "");
   }
 
-  /* ---- step 2: offers ---- */
+  /* ---- step 3: offers ---- */
   function stepOffer() {
     var sub = subtotal();
     var d = offer.kind === "flat" ? offer.amount : Math.round(sub * offer.pct / 100);
@@ -184,13 +218,29 @@
       "</div>";
   }
 
-  /* ---- step 3: review ---- */
+  /* ---- step 2: review ---- */
   function stepReview() {
     var items = cartItems().map(function (i) {
-      return "<li><span>" + i.qty + "× " + esc(i.name) + "</span><span>" + money(i.qty * i.price) + "</span></li>";
+      return '<li class="ck-li" data-line="' + i.id + '">' +
+          (i.img
+            ? '<img src="' + i.img + '" alt="" loading="lazy" decoding="async" />'
+            : '<span class="ck-li-ph"></span>') +
+          '<span class="ck-li-t"><span class="ck-li-n">' + esc(i.name) + "</span>" +
+            '<span class="ck-li-u">' + money(i.price) + " each</span></span>" +
+          '<span class="ck-li-p">' + money(i.qty * i.price) + "</span>" +
+          '<span class="addon-step">' +
+            '<button data-ldec="' + i.id + '" aria-label="Remove one ' + esc(i.name) + '">−</button>' +
+            '<span class="addon-q">' + i.qty + "</span>" +
+            '<button data-linc="' + i.id + '" aria-label="Add another ' + esc(i.name) + '">+</button>' +
+          "</span>" +
+        "</li>";
     }).join("");
+
     return "<h3>Check it over</h3>" +
+      '<p class="ck-sub">Change any quantity here, or head back to the menu to add something else.</p>' +
       '<ul class="ck-list">' + items + "</ul>" +
+      '<button class="ck-back-menu" id="ckToMenu">← Back to the full menu</button>' +
+      addonStrip() +
       '<div class="ck-to">' +
         '<div class="ck-to-l">Delivering to</div>' +
         "<div>" + esc(chosenAddr.line) + "<br />" + esc(chosenAddr.area) + "</div>" +
@@ -218,8 +268,10 @@
     var o = placed;
     return '<div class="ck-done">' +
         '<div class="tick">✓</div>' +
-        "<h3>Order " + esc(o.id) + " is in</h3>" +
-        '<p class="ck-sub">Send it across on WhatsApp and we\'ll confirm within a few minutes.</p>' +
+        "<h3>Order " + esc(o.id) + (o.status === "sent" ? " is confirmed" : " is ready") + "</h3>" +
+        '<p class="ck-sub">' + (o.status === "sent"
+          ? "Already sent to the kitchen. We'll confirm on WhatsApp shortly."
+          : "One last step — send it to the kitchen on WhatsApp. Nothing reaches us until you do.") + "</p>" +
         '<div class="ck-sums standalone">' +
           '<div><span>Subtotal</span><span>' + money(o.subtotal) + "</span></div>" +
           (o.discount ? '<div class="cut"><span>' + esc(o.offer.label) + "</span><span>−" + money(o.discount) + "</span></div>" : "") +
@@ -227,7 +279,13 @@
             (o.delivery.fee ? money(o.delivery.fee) : '<em class="free">FREE</em>') + "</span></div>" +
           '<div class="tot"><span>Payable ' + (o.pay === "cod" ? "in cash" : "by UPI") + "</span><span>" + money(o.total) + "</span></div>" +
         "</div>" +
-        '<a class="btn btn-red btn-lg" id="ckWa" href="' + waLink(o) + '" target="_blank" rel="noopener">Send on WhatsApp</a>' +
+        '<a class="btn btn-red btn-lg" id="ckWa" href="' + waLink(o) + '" target="_blank" rel="noopener">' +
+          (o.status === "sent" ? "Reopen WhatsApp" : "Send on WhatsApp") + "</a>" +
+        '<div class="qr-block">' +
+          '<div class="qr-or"><span>or scan to chat</span></div>' +
+          '<img class="qr-img" src="assets/img/wa-qr.jpg" alt="WhatsApp QR code for Rangat Biryani" decoding="async" width="720" height="720" />' +
+          '<p class="qr-cap">On a laptop? Open WhatsApp on your phone and scan this to message the kitchen. Quote order <b>' + esc(o.id) + "</b>.</p>" +
+        "</div>" +
         '<button class="btn btn-line" id="ckOrders">View my orders</button>' +
       "</div>";
   }
@@ -282,22 +340,74 @@
       el("ckGeo").addEventListener("click", detect);
     }
 
-    if (step === 2) {
+    if (step === 3) {
       var t = el("ckOfferOn");
       if (t) t.addEventListener("change", function () { offerOn = t.checked; render(); });
     }
 
-    if (step === 3) {
+    if (step === 2) {
+      /* line steppers — emptying the cart drops back to the menu */
+      el("ckOvl").querySelectorAll("[data-linc]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          window.Rangat.addById(b.getAttribute("data-linc"));
+          afterCartEdit();
+        });
+      });
+      el("ckOvl").querySelectorAll("[data-ldec]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          window.Rangat.removeById(b.getAttribute("data-ldec"));
+          afterCartEdit();
+        });
+      });
+      el("ckOvl").querySelectorAll("[data-aadd]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          window.Rangat.addById(b.getAttribute("data-aadd"));
+          afterCartEdit();
+        });
+      });
+      el("ckOvl").querySelectorAll("[data-adec]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          window.Rangat.removeById(b.getAttribute("data-adec"));
+          afterCartEdit();
+        });
+      });
+      var moreBtn = el("ckAddonsMore");
+      if (moreBtn) moreBtn.addEventListener("click", function () { addonsOpen = !addonsOpen; render(); });
+      el("ckToMenu").addEventListener("click", function () {
+        close();
+        var m = document.getElementById("menu");
+        if (m) window.scrollTo({ top: m.offsetTop - 20, behavior: "smooth" });
+        toast("Add what you like — your order is saved");
+      });
       el("ckOvl").querySelectorAll('input[name="ckpay"]').forEach(function (r) {
         r.addEventListener("change", function () { payMode = r.value; render(); });
       });
     }
 
     if (step === 4) {
+      var wa = el("ckWa");
+      if (wa) wa.addEventListener("click", function () {
+        if (placed && placed.status !== "sent") {
+          S.markOrderSent(placed.id);
+          placed.status = "sent";
+          setTimeout(function () { if (step === 4) render(); }, 400);
+        }
+      });
       el("ckOrders").addEventListener("click", function () {
         close(); A.openAccount("orders");
       });
     }
+  }
+
+  /* Cart edits can change which offer applies, and can empty the cart entirely. */
+  function afterCartEdit() {
+    if (!cartItems().length) {
+      close();
+      toast("Cart is empty — add something to order");
+      return;
+    }
+    offer = S.eligibleOffer(subtotal());
+    render();
   }
 
   function advance() {
@@ -307,7 +417,7 @@
       offer = S.eligibleOffer(subtotal());
       step = 2; render(); return;
     }
-    if (step === 2) { step = 3; render(); return; }
+    if (step === 2) { offer = S.eligibleOffer(subtotal()); step = 3; render(); return; }
     if (step === 3) { placeOrder(); }
   }
 
@@ -343,7 +453,7 @@
     placed = {
       id: "RB-" + Date.now().toString(36).toUpperCase().slice(-6),
       placed: Date.now(),
-      items: cartItems().map(function (i) { return { name: i.name, qty: i.qty, price: i.price }; }),
+      items: cartItems().map(function (i) { return { id: i.id, name: i.name, qty: i.qty, price: i.price }; }),
       subtotal: subtotal(),
       discount: d,
       offer: d ? { code: offer.code, label: offer.label, pct: offer.pct } : null,
@@ -356,7 +466,8 @@
       address: { line: chosenAddr.line, area: chosenAddr.area },
       name: acc.name,
       phone: acc.phone,
-      pay: payMode
+      pay: payMode,
+      status: "pending"
     };
     S.addOrder(placed);
     window.Rangat.clearCart();
@@ -365,5 +476,15 @@
     render();
   }
 
-  window.RangatCheckout = { open: open };
+  /* Reopen a placed-but-unsent order at its confirmation step. */
+  function resume(orderId) {
+    var o = S.getOrder(orderId);
+    if (!o) { toast("That order is no longer saved"); return; }
+    placed = o;
+    step = 4;
+    render();
+    el("ckOvl").classList.add("open");
+  }
+
+  window.RangatCheckout = { open: open, resume: resume };
 })();

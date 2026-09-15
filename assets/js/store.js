@@ -167,6 +167,37 @@
       var acc = Store.current();
       return acc ? acc.orders : [];
     },
+    getOrder: function (id) {
+      return Store.orders().filter(function (o) { return o.id === id; })[0] || null;
+    },
+    /* An order is "pending" until its WhatsApp message has actually been sent. */
+    markOrderSent: function (id) {
+      var acc = Store.current();
+      if (!acc) return null;
+      var list = acc.orders.map(function (o) {
+        return o.id === id ? Object.assign({}, o, { status: "sent", sentAt: Date.now() }) : o;
+      });
+      return Store.update({ orders: list });
+    },
+    pendingOrders: function () {
+      return Store.orders().filter(function (o) { return o.status !== "sent"; });
+    },
+    /* Unsent orders are drafts — the customer can clear them out. Sent orders
+       are a record of a real transaction and stay put. */
+    removeOrder: function (id) {
+      var acc = Store.current();
+      if (!acc) return null;
+      var target = Store.getOrder(id);
+      if (!target || target.status === "sent") return null;
+      var list = acc.orders.filter(function (o) { return o.id !== id; });
+      var patch = { orders: list };
+      /* Discarding a draft that consumed the one-time offer frees it again. */
+      if (target.offer && target.offer.code === "FIRST25" &&
+          !list.some(function (o) { return o.offer && o.offer.code === "FIRST25"; })) {
+        patch.firstOfferUsed = false;
+      }
+      return Store.update(patch);
+    },
 
     /* ---------- offers ---------- */
     /* Three rules. 25% is once per account on the first order; after that the

@@ -8,8 +8,8 @@ Single-page storefront for **Rangat Biryani**, a home kitchen in Uttam Nagar, Ne
 
 ## What's in it
 
-- **Editorial hero** with the brand crest, animated plate composition, steam and spice motifs
-- **Live offers band** — 25% off first order (min ₹199), 5% off regular orders, free 2 km delivery, bulk orders
+- **Hero carousel** — brand slide plus four clickable offer banners (25% first order, free 2 km delivery, 10% next order, ₹250 off bulk)
+- **Why-order-direct section** — side-by-side app vs direct bill showing the real saving
 - **Full menu** in eight filterable sections, rendered from a single data file
 - **Cart** with quantity steppers, persisted in `localStorage`
 - **WhatsApp checkout** — builds a pre-filled order message and opens a chat
@@ -42,6 +42,10 @@ The site has a full account layer. Everything runs client-side in `localStorage`
 **Addresses** — save several, mark one default, remove any. Each carries a distance from the kitchen so delivery cost is known before checkout.
 
 **Orders** — every placed order is stored on the account with its full breakdown (items, discount, delivery partner, total) and shown in the Orders tab.
+
+Orders carry a `status`. An order is `pending` until its WhatsApp message is actually sent, at which point it becomes `sent`. Pending orders are drafts and offer three actions: **Complete order** (reopens checkout at the confirmation step), **Edit items** (returns the items to the cart, opens the drawer, and discards the draft so there is never a duplicate), and **Remove** (two-tap confirm). Sent orders are a record of a real transaction — they cannot be edited or removed.
+
+Discarding a draft that consumed the one-time 25% offer frees the offer again.
 
 ### Offers
 
@@ -77,7 +81,46 @@ Distance is measured from the kitchen coordinates in `store.js` (`KITCHEN`). The
 
 Edit the `BANDS` array in `store.js` when partner pricing changes. The customer pays the delivery charge in full on out-of-radius orders; it is shown as a separate line before they place the order.
 
-Checkout runs in four steps — address, offer, review, confirm — and the running total (subtotal, discount, delivery, payable) sits at the bottom of every step. The final order opens a pre-filled WhatsApp message.
+Checkout runs in four steps — address, offer, review, confirm — and the running total (subtotal, discount, delivery, payable) sits at the bottom of every step. The **review** step is editable: every line has a quantity stepper, the full Add-Ons list sits below it, and a "Back to the full menu" button closes the overlay and scrolls to the menu with the cart preserved. Emptying the cart from that step closes checkout. The final order opens a pre-filled WhatsApp message.
+
+---
+
+## Typography
+
+One typeface: **Montserrat** (Google Fonts, weights 300–900 plus italics). The scale lives as custom properties at the top of `assets/css/styles.css` — change a token there and it propagates.
+
+| Token | Size | Weight | Line height | Tracking | Used for |
+|---|---|---|---|---|---|
+| `--fs-display` | clamp(40–84px) | 800 | 1.02 | −0.035em | hero headline, watermark |
+| `--fs-h1` | clamp(32–56px) | 800 | 1.06 | −0.03em | section headings |
+| `--fs-h2` | clamp(26–42px) | 600 | 1.12 | −0.025em | pull-quotes, review quote |
+| `--fs-h3` | 22px | 700 | 1.22 | −0.015em | drawer and modal titles |
+| `--fs-h4` | 17px | 700 | 1.30 | −0.01em | card and pillar titles |
+| `--fs-lead` | clamp(15.5–17.5px) | 400 | 1.62 | — | intro paragraphs |
+| `--fs-body` | 14.5px | 400 | 1.62 | −0.002em | body copy (page default) |
+| `--fs-sm` | 13px | 400 | 1.55 | — | descriptions, meta |
+| `--fs-xs` | 11.5px | 500 | 1.50 | — | fine print |
+| `--fs-num` | 22px | 800 | 1.0 | −0.02em | prices and totals |
+| overline | 10–11px | 600 | — | 0.2em, uppercase | eyebrow labels |
+
+Montserrat is geometric, so tracking goes negative as size climbs and body sizes carry slightly more leading than the previous serif did. Numerals moved off a condensed display face, so they are set ~15% smaller than before at the same optical weight.
+
+The variables `--serif` and `--display` remain in the stylesheet as aliases of `--sans` so existing rules resolve — there is only one family now.
+
+---
+
+## Menu order
+
+Sections render in the order they appear in the `sections` array in `assets/js/menu-data.js`:
+
+1. From the Degchi
+2. From the Curry Pot
+3. Egg Specials
+4. Starters
+5. Maggi Mehfil
+6. Rice & Roti
+
+Add-ons are deliberately **not** a browse category — the full list appears as a titled **Add-Ons** list in the cart drawer and again on the checkout review step. One renderer shape in both places: thumbnail, name, optional note, price, then Add or a quantity stepper. To reorder, move a section object in that array and move its matching tab button in `index.html` (the `data-cat` value must match the section `id`).
 
 ---
 

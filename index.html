@@ -13,7 +13,7 @@
 <meta property="og:type" content="restaurant" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
@@ -29,8 +29,8 @@
   <div class="wrap">
     <a class="nav-logo" href="#top"><img src="assets/img/logo.png" alt="Rangat Biryani" /></a>
     <nav class="nav-links">
-      <a href="#offers">Offers</a>
       <a href="#story">Story</a>
+      <a href="#savings">Why Direct</a>
       <a href="#menu">Menu</a>
       <a href="#reviews">Reviews</a>
       <a href="#find">Find Us</a>
@@ -44,33 +44,40 @@
   </div>
 </header>
 
-<!-- ======== HERO ======== -->
+<!-- ======== HERO CAROUSEL ======== -->
 <section class="hero" id="top">
   <div class="hero-watermark" aria-hidden="true">RANGAT</div>
-  <div class="wrap">
-    <div class="hero-copy">
-      <span class="overline">West Delhi's Favourite Biryani</span>
-      <h1>The <span class="gold">color</span><br />of <span class="outline">real</span><br />biryani.</h1>
-      <div class="hero-rule"><span class="l"></span><span class="t">Slow cooked · Perfectly crafted</span></div>
-      <p class="hero-lead">Pure ingredients, rich aroma, unmatched taste. Every degchi gets a full hour of fresh dum — <em>because real biryani isn't rushed.</em></p>
-      <div class="hero-ctas">
-        <a href="#menu" class="btn btn-gold btn-lg">See the Menu →</a>
-        <a href="https://wa.me/919870543242" class="btn btn-line btn-lg" target="_blank" rel="noopener">Order on WhatsApp</a>
-      </div>
-      <div class="hero-stats">
-        <div class="s"><div class="k">₹179</div><div class="v">Biryani from</div></div>
-        <div class="s"><div class="k">1 HR</div><div class="v">Fresh dum</div></div>
-        <div class="s"><div class="k">4.2★</div><div class="v">On Zomato</div></div>
-        <div class="s"><div class="k">2 KM</div><div class="v">Free delivery</div></div>
-      </div>
-    </div>
+  <div class="slides" id="slides">
 
-    <div class="hero-shot">
-      <img src="assets/img/hero-banner.jpg" alt="Steaming handi of Rangat chicken dum biryani" fetchpriority="high" decoding="async" />
-      <div class="hero-crest"><img src="assets/img/logo.png" alt="" /></div>
-      <div class="hero-note"><b>1 HR</b><span>sealed dum,<br />opened at your door</span></div>
-    </div>
+    <a class="slide banner on" data-slide="0" href="#menu" aria-label="The color of real biryani — see the menu">
+      <img src="assets/img/banner-hero.jpg" alt="The color of real biryani — ₹179 from, 1 hour fresh dum, 4.2 star on Zomato, free delivery within 2 km" fetchpriority="high" decoding="async" width="1600" height="797" />
+    </a>
+
+    <a class="slide banner" data-slide="1" href="#menu" aria-label="Get 25% off your first order — see the menu">
+      <img fetchpriority="high" src="assets/img/banner-first25.jpg" alt="Get 25% off on your first order" decoding="async" width="1600" height="646" />
+    </a>
+
+    <a class="slide banner" data-slide="2" href="#find" aria-label="Free delivery within 2 km — find us">
+      <img fetchpriority="high" src="assets/img/banner-delivery.jpg" alt="Free delivery within 2 km" decoding="async" width="1600" height="646" />
+    </a>
+
+    <a class="slide banner" data-slide="3" href="#menu" aria-label="10% off your next order — see the menu">
+      <img fetchpriority="high" src="assets/img/banner-next10.jpg" alt="A little thanks — 10% off on your next order" decoding="async" width="1600" height="646" />
+    </a>
+
+    <a class="slide banner" data-slide="4" href="#menu" aria-label="₹250 off bulk orders over ₹1,500 — see the menu">
+      <img fetchpriority="high" src="assets/img/banner-bulk250.jpg" alt="₹250 off on bulk orders, minimum order ₹1,500" decoding="async" width="1600" height="646" />
+    </a>
+
+    <a class="slide banner" data-slide="5" href="tel:+919870543242" aria-label="Party orders accepted — veg and non-veg for parties, events and gatherings. Call to order">
+      <img fetchpriority="low" loading="lazy" src="assets/img/banner-party.jpg" alt="Party orders accepted — veg &amp; non-veg items for parties, events and gatherings. Call now" decoding="async" width="1600" height="800" />
+    </a>
+
   </div>
+
+  <button class="snav prev" id="slidePrev" aria-label="Previous slide">‹</button>
+  <button class="snav next" id="slideNext" aria-label="Next slide">›</button>
+  <div class="dots" id="slideDots" role="tablist" aria-label="Hero slides"></div>
 </section>
 
 <div class="band">
@@ -86,70 +93,10 @@
   </div>
 </div>
 
-<!-- ======== OFFERS ======== -->
-<section class="offers" id="offers">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <span class="overline">What's on right now</span>
-        <h2>Worth <span class="it">ordering</span> today.</h2>
-      </div>
-      <p class="lede">Straight off the flyer — no codes, no fine print games. Mention the offer when you call or message.</p>
-    </div>
-    <div class="offer-grid">
-      <div class="offer hot">
-        <div class="pct">25%</div>
-        <h3>Off your first order</h3>
-        <p>New to Rangat? Your first degchi comes at a quarter off. Applied automatically once you sign in.</p>
-        <div class="fine">Minimum order ₹199 · once per account</div>
-      </div>
-      <div class="offer">
-        <div class="pct">10%</div>
-        <h3>Off every regular order</h3>
-        <p>Standing discount for everyone, every day the kitchen is open. Nothing to remember, nothing to redeem.</p>
-        <div class="fine">No minimum order</div>
-      </div>
-      <div class="offer">
-        <div class="pct">₹250</div>
-        <h3>Straight off bulk orders</h3>
-        <p>Party trays, office lunches and family nights. A flat ₹250 comes off the bill — or the 10%, whichever is bigger.</p>
-        <div class="fine">Minimum order ₹1,500</div>
-      </div>
-      <div class="offer">
-        <div class="pct">2KM</div>
-        <h3>Free home delivery</h3>
-        <p>Sealed at the kitchen in Mansaram Park and carried to your door within a two-kilometre radius.</p>
-        <div class="fine">Uttam Nagar &amp; nearby</div>
-      </div>
-    </div>
-
-    <div class="compare">
-      <div class="cmp-copy">
-        <span class="overline">Why order direct</span>
-        <h3>The same biryani costs noticeably less from us.</h3>
-        <p>Delivery apps mark restaurant menus up to cover their commission, then add platform and handling fees at checkout. Order here and none of that sits between you and the kitchen — our discount comes off instead.</p>
-      </div>
-      <div class="cmp-cards">
-        <div class="cmp">
-          <span class="cmp-h">A ₹649 family pack</span>
-          <div class="cmp-row"><span>On a delivery app <em>(est.)</em></span><b class="was">₹794</b></div>
-          <div class="cmp-row"><span>Direct from Rangat, after 10%</span><b class="now">₹584</b></div>
-          <div class="cmp-save">You keep about ₹210</div>
-        </div>
-        <div class="cmp">
-          <span class="cmp-h">A ₹1,500 bulk order</span>
-          <div class="cmp-row"><span>On a delivery app <em>(est.)</em></span><b class="was">₹1,815</b></div>
-          <div class="cmp-row"><span>Direct from Rangat, after ₹250 off</span><b class="now">₹1,250</b></div>
-          <div class="cmp-save">You keep about ₹565</div>
-        </div>
-      </div>
-      <p class="cmp-fine">App figures are our own estimates based on a typical 20% menu markup plus platform and handling fees, not published rates. Your exact saving is shown at checkout.</p>
-    </div>
-  </div>
-</section>
-
 <!-- ======== STORY ======== -->
 <section class="story" id="story">
+  <svg class="doodle d-anise" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 8l4 10 10-4-4 10 10 4-10 4 4 10-10-4-4 10-4-10-10 4 4-10-10-4 10-4-4-10 10 4z"/><circle cx="32" cy="32" r="6"/></svg>
+  <svg class="doodle d-star" style="left:1191px;top:63px;width:89px;height:89px" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M32 6l5 12 13 1-9 9 3 13-12-6-12 6 3-13-9-9 13-1z"/><circle cx="32" cy="30" r="5"/><path d="M32 6v6M32 48v6M14 28l6 2M44 30l6-2"/></svg>
   <div class="wrap">
     <div>
       <span class="overline">Our philosophy</span>
@@ -165,15 +112,94 @@
   </div>
 </section>
 
+<!-- ======== SAVINGS / DELIGHTED CUSTOMER ======== -->
+<section class="savings" id="savings">
+  <svg class="doodle d-ladle" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 8v24"/><path d="M26 32h28a14 14 0 0 1-14 14 14 14 0 0 1-14-14z"/><path d="M40 8a5 5 0 0 1 8 4"/><path d="M20 54h30"/></svg>
+  <div class="wrap">
+    <div class="sv-copy" style="position:relative">
+      <span class="overline">Why order direct</span>
+      <h2>Same biryani.<br /><span class="it">Far less</span> to pay.</h2>
+      <p class="sv-lede">Delivery apps mark the menu up to cover commission, then stack a delivery fee, a platform fee and taxes on top. Order straight from our kitchen and none of that sits between you and the food.</p>
+
+      <div class="sv-split">
+        <div class="sv-col app">
+          <span class="sv-t">On a delivery app</span>
+          <ul>
+            <li><span>Biryani</span><b>₹299</b></li>
+            <li><span>Delivery fee</span><b>₹49</b></li>
+            <li><span>Platform fee</span><b>₹30</b></li>
+            <li><span>Taxes &amp; other</span><b>₹42</b></li>
+          </ul>
+          <div class="sv-tot"><span>Total</span><b>₹420</b></div>
+        </div>
+        <div class="sv-vs" aria-hidden="true">vs</div>
+        <div class="sv-col direct">
+          <span class="sv-t">Direct from Rangat</span>
+          <ul>
+            <li><span>Biryani</span><b>₹299</b></li>
+            <li><span>Delivery within 2 km</span><b class="ok">FREE</b></li>
+            <li><span>Platform fee</span><b class="ok">₹0</b></li>
+            <li><span>10% regular discount</span><b class="ok">−₹30</b></li>
+          </ul>
+          <div class="sv-tot"><span>You pay</span><b>₹269</b></div>
+        </div>
+      </div>
+
+      <div class="sv-punch"><b>₹151 stays in your pocket</b><span>on a single ₹299 order</span></div>
+      <div class="sv-ctas">
+        <a href="#menu" class="btn btn-gold btn-lg">Order direct &amp; save →</a>
+      </div>
+      <p class="sv-fine">App figures are our own estimate of a typical listing — a ~20% menu markup plus the fees shown at their checkout — not published rates. Your exact saving is calculated at our checkout.</p><svg class="doodle d-leaf" style="position:absolute;left:256px;top:-22px;width:63px;height:63px" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M12 52C10 32 22 14 50 10c2 26-14 40-38 42z"/><path d="M46 16C34 26 22 36 14 50"/><path d="M34 20c1 6 2 10 2 14M26 30c2 5 3 8 3 12"/></svg>
+    </div>
+
+    <figure class="sv-shot">
+      <img src="assets/img/delighted-customer.jpg" alt="A customer enjoying Rangat biryani at home while an app bill totals ₹420" loading="lazy" decoding="async" />
+      <figcaption><b>₹151 saved</b>Same plate. No app in the middle.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ======== MENU ======== -->
+<section class="menu" id="menu">
+  <svg class="doodle d-steam" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 44c-6-6-2-11 0-15s3-8-2-13"/><path d="M32 44c-6-7-2-12 0-16s3-9-2-14"/><path d="M44 44c-6-6-2-11 0-15s3-8-2-13"/><path d="M12 52h40"/></svg>
+  <svg class="doodle d-chilli" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M26 10c0 5 3 8 7 8"/><path d="M33 18c9 0 16 8 16 18s-8 18-18 18c-8 0-14-5-14-12 0-9 7-12 10-18 2-4 3-6 6-6z"/><path d="M24 30c-3 4-4 8-4 12"/></svg>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="overline">Our menu</span>
+        <h2>From the <span class="it">degchi</span>,<br />to your table.</h2>
+      </div>
+      <p class="lede">Biryani, egg specials, Maggi mehfil, kebabs and curry — every plate cooked to order. Raita, rotis and sweets come up at checkout.</p>
+    </div>
+
+    <div class="tabwrap">
+      <button class="tnav prev" id="tabPrev" aria-label="Scroll categories left">‹</button>
+      <div class="tabs" id="tabs">
+      <button class="tab on" data-cat="all"><span class="tab-pic"><img src="assets/img/nawab-feast.jpg" alt="" loading="lazy" decoding="async" /></span><span class="tab-l">Everything</span></button>
+      <button class="tab" data-cat="degchi"><span class="tab-pic"><img src="assets/img/rangat-table.jpg" alt="" loading="lazy" decoding="async" /></span><span class="tab-l">From the Degchi</span></button>
+      <button class="tab" data-cat="curry"><span class="tab-pic"><img src="assets/img/chicken-curry.jpg" alt="" loading="lazy" decoding="async" /></span><span class="tab-l">Curry Pot</span></button>
+      <button class="tab" data-cat="egg"><span class="tab-pic"><img src="assets/img/egg-biryani.jpg" alt="" loading="lazy" decoding="async" /></span><span class="tab-l">Egg Specials</span></button>
+      <button class="tab" data-cat="starters"><span class="tab-pic"><img src="assets/img/seekh-kebab.jpg" alt="" loading="lazy" decoding="async" /></span><span class="tab-l">Starters</span></button>
+      <button class="tab" data-cat="maggi"><span class="tab-pic"><img src="assets/img/cheese-burst-maggi.jpg" alt="" loading="lazy" decoding="async" /></span><span class="tab-l">Maggi Mehfil</span></button>
+      <button class="tab" data-cat="rice-roti"><span class="tab-pic"><img src="assets/img/jeera-rice.jpg" alt="" loading="lazy" decoding="async" /></span><span class="tab-l">Rice &amp; Roti</span></button>
+      </div>
+      <button class="tnav next" id="tabNext" aria-label="Scroll categories right">›</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
 <!-- ======== REVIEWS ======== -->
 <section class="review" id="reviews">
+  <svg class="doodle d-star2" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 10l6 14 15 1-11 10 3 15-13-8-13 8 3-15-11-10 15-1z"/></svg>
   <div class="wrap">
     <div class="top">
       <div>
         <span class="overline">What people say</span>
         <div class="stars" aria-label="Five stars">★★★★★</div>
         <q>The biryani was fresh, flavorful and the chicken was so tender!</q>
-        <div class="attrib">Verified Zomato customer</div>
+        <div class="attrib" style="position:relative">Verified Zomato customer<svg class="doodle d-grain" style="position:absolute;left:235px;top:-16px;width:68px;height:68px" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><ellipse cx="18" cy="20" rx="5" ry="11" transform="rotate(-24 18 20)"/><ellipse cx="36" cy="30" rx="5" ry="11" transform="rotate(14 36 30)"/><ellipse cx="22" cy="46" rx="5" ry="11" transform="rotate(-8 22 46)"/></svg></div>
       </div>
       <div class="scorecard">
         <div class="big">4.2<em>Zomato rating</em></div>
@@ -239,38 +265,10 @@
   </div>
 </section>
 
-<!-- ======== MENU ======== -->
-<section class="menu" id="menu">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <span class="overline">Our menu</span>
-        <h2>From the <span class="it">degchi</span>,<br />to your table.</h2>
-      </div>
-      <p class="lede">Biryani, egg specials, Maggi mehfil, kebabs and curry — every plate cooked to order. Build your darbar and send it over on WhatsApp.</p>
-    </div>
-
-    <div class="tabwrap">
-      <button class="tnav prev" id="tabPrev" aria-label="Scroll categories left">‹</button>
-      <div class="tabs" id="tabs">
-      <button class="tab on" data-cat="all"><img src="assets/img/nawab-feast.jpg" alt="" loading="lazy" decoding="async" /><span class="no">01</span> Everything</button>
-      <button class="tab" data-cat="degchi"><img src="assets/img/rangat-table.jpg" alt="" loading="lazy" decoding="async" /><span class="no">02</span> From the Degchi</button>
-      <button class="tab" data-cat="egg"><img src="assets/img/egg-biryani.jpg" alt="" loading="lazy" decoding="async" /><span class="no">03</span> Egg Specials</button>
-      <button class="tab" data-cat="maggi"><img src="assets/img/cheese-burst-maggi.jpg" alt="" loading="lazy" decoding="async" /><span class="no">04</span> Maggi Mehfil</button>
-      <button class="tab" data-cat="starters"><img src="assets/img/seekh-kebab.jpg" alt="" loading="lazy" decoding="async" /><span class="no">05</span> Starters</button>
-      <button class="tab" data-cat="curry"><img src="assets/img/chicken-curry.jpg" alt="" loading="lazy" decoding="async" /><span class="no">06</span> Curry Pot</button>
-      <button class="tab" data-cat="rice-roti"><img src="assets/img/jeera-rice.jpg" alt="" loading="lazy" decoding="async" /><span class="no">07</span> Rice &amp; Roti</button>
-      <button class="tab" data-cat="addons"><img src="assets/img/gulab-jamun.jpg" alt="" loading="lazy" decoding="async" /><span class="no">08</span> Add-Ons</button>
-      </div>
-      <button class="tnav next" id="tabNext" aria-label="Scroll categories right">›</button>
-    </div>
-
-    <div class="grid" id="grid"></div>
-  </div>
-</section>
-
 <!-- ======== FIND US ======== -->
 <section class="find" id="find">
+  <svg class="doodle d-mint" style="position:absolute;left:201px;top:68px;width:92px;height:92px" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 56V26"/><path d="M32 30C22 30 16 24 16 14c10 0 16 6 16 16z"/><path d="M32 34c10 0 16-6 16-16-10 0-16 6-16 16z"/><path d="M24 48c-6 0-10-4-10-10 6 0 10 4 10 10z"/></svg>
+  <svg class="doodle d-pot" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M10 26h44v6a18 18 0 0 1-18 18h-8A18 18 0 0 1 10 32z"/><path d="M6 24h52"/><path d="M54 30h4a4 4 0 0 1 0 8h-4M10 30H6a4 4 0 0 0 0 8h4"/><path d="M24 16c0-4 4-4 4-8M36 16c0-4 4-4 4-8"/></svg>
   <div class="wrap">
     <div>
       <span class="overline">Find us</span>
@@ -291,14 +289,20 @@
         <a class="chan zo" href="#" target="_blank" rel="noopener">Zomato 4.2★</a>
         <a class="chan sw" href="#" target="_blank" rel="noopener">Swiggy</a>
       </div>
+      <div class="qr-inline">
+        <img src="assets/img/wa-qr.jpg" alt="WhatsApp QR code for Rangat Biryani" decoding="async" width="720" height="720" />
+        <div><b>Scan to chat</b><span>Open WhatsApp on your phone, scan, and send us your order.</span></div>
+      </div>
     </div>
-    <div class="radar" aria-hidden="true">
-      <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
-      <div class="core"></div>
-      <div class="pin">RANGAT · MANSARAM PARK</div>
-      <div class="tag" style="left:7%;top:50%">2 KM · FREE</div>
-      <div class="tag" style="right:9%;top:31%">1 KM</div>
-      <div class="tag" style="left:50%;bottom:8%;transform:translateX(-50%)">UTTAM NAGAR</div>
+    <div class="mapcard">
+      <iframe class="mapframe" src="https://www.google.com/maps?q=Rangat+Biryani,+Mansaram+Park,+Uttam+Nagar,+New+Delhi+110059&amp;z=16&amp;output=embed" title="Rangat Biryani on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <div class="mapfoot">
+        <div><b>Rangat Biryani</b><span>E-Block, Mansaram Park, Uttam Nagar, New Delhi 110059</span></div>
+        <div class="maplinks">
+          <a class="chan ph" href="https://maps.app.goo.gl/tsGor6e12yHwbcp46" target="_blank" rel="noopener">Open in Maps</a>
+          <a class="chan wa" href="https://maps.app.goo.gl/tsGor6e12yHwbcp46" target="_blank" rel="noopener">Directions →</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -314,8 +318,8 @@
       <div>
         <h5>Explore</h5>
         <ul>
-          <li><a href="#offers">Offers</a></li>
           <li><a href="#story">Our Story</a></li>
+          <li><a href="#savings">Why Order Direct</a></li>
           <li><a href="#menu">Menu</a></li>
           <li><a href="#reviews">Reviews</a></li>
           <li><a href="#find">Find Us</a></li>
@@ -362,8 +366,11 @@
       <h3>Your Darbar</h3>
       <button data-close aria-label="Close cart">✕</button>
     </div>
-    <div class="lines" id="lines"></div>
-    <p class="note" id="cartNote" style="display:none"><span id="minNote"></span></p>
+    <div class="drawer-scroll">
+      <div class="lines" id="lines"></div>
+      <div id="cartAddons"></div>
+      <p class="note" id="cartNote" style="display:none"><span id="minNote"></span></p>
+    </div>
     <div class="totals" id="totals" style="display:none">
       <div class="r"><span>Subtotal</span><span id="sub">₹0</span></div>
       <div class="r"><span>Delivery within 2 km</span><span class="free">FREE</span></div>

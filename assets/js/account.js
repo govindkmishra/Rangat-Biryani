@@ -112,7 +112,7 @@
           '<div class="acct-quick">' +
             '<div><b>' + acc.orders.length + "</b><span>Orders</span></div>" +
             '<div><b>' + acc.addresses.length + "</b><span>Addresses</span></div>" +
-            '<div><b>' + (acc.firstOfferUsed || acc.orders.length ? "5%" : "25%") + "</b><span>Next discount</span></div>" +
+            '<div><b>' + (acc.firstOfferUsed || acc.orders.length ? "10%" : "25%") + "</b><span>Next discount</span></div>" +
           "</div>" +
           '<div class="acct-tabs">' + tabs.map(function (t) {
             return '<button class="atab' + (acctTab === t[0] ? " on" : "") + '" data-atab="' + t[0] + '">' + t[1] + "</button>";
@@ -184,13 +184,20 @@
     if (!acc.orders.length) {
       return '<p class="acct-empty">No orders yet. Once you place one it will show up here with its full breakdown.</p>';
     }
-    return acc.orders.map(function (o, idx) {
+    var pending = acc.orders.filter(function (o) { return o.status !== "sent"; }).length;
+    var banner = pending
+      ? '<div class="pend-note"><b>' + pending + " order" + (pending > 1 ? "s" : "") +
+        " not sent yet</b><span>These were built here but never sent to the kitchen, so nothing is cooking. Finish one, edit its items, or remove it.</span></div>"
+      : "";
+
+    return banner + acc.orders.map(function (o, idx) {
       var d = new Date(o.placed);
-      return '<div class="ord' + (idx === 0 ? " latest" : "") + '">' +
+      var isPending = o.status !== "sent";
+      return '<div class="ord' + (isPending ? " pending" : idx === 0 ? " latest" : "") + '">' +
         '<div class="ord-head">' +
           "<div><span class=\"ord-no\">" + esc(o.id) + "</span>" +
           '<span class="ord-when">' + d.toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) + "</span></div>" +
-          '<span class="ord-state' + (idx === 0 ? " live" : "") + '">' + (idx === 0 ? "Latest" : "Completed") + "</span>" +
+          '<span class="ord-state' + (isPending ? " wait" : " live") + '">' + (isPending ? "Not sent" : "Sent") + "</span>" +
         "</div>" +
         '<ul class="ord-items">' + o.items.map(function (i) {
           return "<li><span>" + i.qty + "× " + esc(i.name) + "</span><span>" + money(i.qty * i.price) + "</span></li>";
@@ -200,9 +207,18 @@
           (o.discount ? '<div class="cut"><span>' + esc(o.offer.label) + "</span><span>−" + money(o.discount) + "</span></div>" : "") +
           "<div><span>Delivery" + (o.delivery.partner ? " · " + esc(o.delivery.partner) : "") + "</span><span>" +
             (o.delivery.fee ? money(o.delivery.fee) : '<em class="free">FREE</em>') + "</span></div>" +
-          '<div class="tot"><span>Paid</span><span>' + money(o.total) + "</span></div>" +
+          '<div class="tot"><span>' + (isPending ? "Payable" : "Paid") + "</span><span>" + money(o.total) + "</span></div>" +
         "</div>" +
         '<div class="ord-to">' + esc(o.address.line) + ", " + esc(o.address.area) + "</div>" +
+        (isPending
+          ? '<div class="ord-acts">' +
+              '<button class="btn btn-red ord-go" data-finish="' + esc(o.id) + '">Complete order →</button>' +
+              '<div class="ord-sub">' +
+                '<button class="ord-edit" data-edit="' + esc(o.id) + '">Edit items</button>' +
+                '<button class="ord-drop" data-drop="' + esc(o.id) + '">Remove</button>' +
+              "</div>" +
+            "</div>"
+          : "") +
       "</div>";
     }).join("");
   }
@@ -244,6 +260,65 @@
         });
       });
     }
+    if (acctTab === "orders") {
+      el("acctPanel").querySelectorAll("[data-finish]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          closeAccount();
+          window.RangatCheckout.resume(b.getAttribute("data-finish"));
+        });
+      });
+      el("acctPanel").querySelectorAll("[data-edit]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var o = editOrder(b.getAttribute("data-edit"));
+          if (!o) { renderAccount(); return; }
+          closeAccount();
+          document.getElementById("drawer").classList.add("open");
+          toast("Order " + o.id + " moved back to your cart");
+        });
+      });
+      el("acctPanel").querySelectorAll("[data-drop]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var id = b.getAttribute("data-drop");
+          if (b.getAttribute("data-armed") !== "1") {
+            b.setAttribute("data-armed", "1");
+            b.textContent = "Tap again";
+            b.classList.add("armed");
+            setTimeout(function () {
+              if (!b.isConnected) return;
+              b.removeAttribute("data-armed");
+              b.textContent = "Remove";
+              b.classList.remove("armed");
+            }, 3200);
+            return;
+          }
+          S.removeOrder(id);
+          renderAccount();
+          toast("Draft order removed");
+        });
+      });
+    }
+  }
+
+  /* Restore an unsent order's items into the cart so it can be edited, then
+     discard the draft — otherwise the customer ends up with two copies.
+     Orders saved before item ids were stored fall back to a name lookup. */
+  function editOrder(orderId) {
+    var o = S.getOrder(orderId);
+    if (!o || o.status === "sent") { toast("That order can no longer be edited"); return null; }
+    var byName = {};
+    window.RANGAT_MENU.sections.forEach(function (s) {
+      s.items.forEach(function (m) { byName[m.name] = m.id; });
+    });
+    var missing = 0;
+    window.Rangat.clearCart();
+    o.items.forEach(function (i) {
+      var id = i.id || byName[i.name];
+      if (!id) { missing++; return; }
+      for (var n = 0; n < i.qty; n++) window.Rangat.addById(id);
+    });
+    if (missing) toast(missing + " item" + (missing > 1 ? "s" : "") + " no longer on the menu");
+    S.removeOrder(orderId);
+    return o;
   }
 
   /* ---------------- nav ---------------- */

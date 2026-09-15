@@ -20,11 +20,28 @@ window.RANGAT_MENU = {
       ]
     },
     {
+      id: "curry", name: "From the Curry Pot", kicker: "Slow-cooked with whole spices",
+      items: [
+        { id: "curry-solo", name: "Shahi Chicken Curry — Solo", price: 199, serves: "Serves 1", veg: false,
+          desc: "2 pieces in rich onion-tomato gravy, slow-cooked with whole spices.",
+          img: "assets/img/chicken-curry.jpg" },
+        { id: "curry-half", name: "Shahi Chicken Curry — Half", price: 379, serves: "Serves 1–2", veg: false,
+          desc: "4 pieces, in rich onion-tomato gravy, slow-cooked with whole spices.",
+          img: "assets/img/chicken-curry.jpg" },
+        { id: "curry-full", name: "Shahi Chicken Curry — Full", price: 699, serves: "Serves 3–4", veg: false,
+          desc: "8 pieces, family-size pot in rich onion-tomato gravy, slow-cooked with whole spices.",
+          img: "assets/img/chicken-curry.jpg" }
+      ]
+    },
+    {
       id: "egg", name: "Egg Specials", kicker: "Because even eggs deserve royal treatment",
       items: [
         { id: "egg-biryani", name: "Rangat Egg Biryani", price: 169, serves: "Serves 1", veg: false, tag: "Must Try",
           desc: "2 whole eggs, slow-cooked in saffron dum rice because even eggs deserve royal treatment.",
           img: "assets/img/egg-biryani.jpg" },
+        { id: "egg-curry", name: "Mughlai Egg Curry", price: 199, serves: "Serves 1", veg: false, tag: "Chef Special",
+          desc: "2 boiled eggs in rich, slow-cooked onion-tomato masala with slices of capsicum.",
+          img: "assets/img/egg-curry.jpg" },
         { id: "bread-omelette", name: "Rangat Bread Omelette", price: 79, serves: "Serves 1", veg: false, tag: "Must Try",
           desc: "2 eggs, masala bread omelette loaded with onions, chillies, tomatoes, capsicum &amp; fresh coriander.",
           img: "assets/img/bread-omelette.jpg" },
@@ -36,10 +53,21 @@ window.RANGAT_MENU = {
           img: "assets/img/masala-omelette.jpg" },
         { id: "egg-bhurji", name: "Nawabi Egg Bhurji", price: 149, serves: "Serves 1", veg: false, tag: "Must Try",
           desc: "3 eggs, desi spiced scrambled eggs with onions, tomatoes, capsicum &amp; green chillies.",
-          img: "assets/img/egg-bhurji.jpg" },
-        { id: "egg-curry", name: "Mughlai Egg Curry", price: 199, serves: "Serves 1", veg: false, tag: "Chef Special",
-          desc: "2 boiled eggs in rich, slow-cooked onion-tomato masala with slices of capsicum.",
-          img: "assets/img/egg-curry.jpg" }
+          img: "assets/img/egg-bhurji.jpg" }
+      ]
+    },
+    {
+      id: "starters", name: "Starters", kicker: "Char-finished on iron tawa",
+      items: [
+        { id: "seekh-kebab", name: "Shahi Seekh Kebab", price: 249, serves: "Serves 1–2", veg: false,
+          desc: "6 hand-shaped seekh kebabs, char-finished on iron tawa. Served with mint chutney.",
+          img: "assets/img/seekh-kebab.jpg" },
+        { id: "chicken-burger", name: "Rangat Chicken Burger", price: 129, serves: "Serves 1", veg: false, tag: "Must Try",
+          desc: "Crispy chicken patty, tawa-toasted bun, house chutney mayo, fresh onion rings, lettuce &amp; a hit of green chilli.",
+          img: "assets/img/chicken-burger.jpg" },
+        { id: "cheese-chicken-burger", name: "Rangat Cheese Chicken Burger", price: 159, serves: "Serves 1", veg: false,
+          desc: "Crispy chicken patty under a melted cheese blanket, tawa-toasted bun, house chutney mayo, pickled onion &amp; jalapeño.",
+          img: "assets/img/cheese-chicken-burger.jpg" }
       ]
     },
     {
@@ -60,28 +88,6 @@ window.RANGAT_MENU = {
         { id: "chicken-tikka-maggi", name: "Chicken Tikka Maggi", price: 169, serves: "Serves 1–2", veg: false,
           desc: "2 packs Maggi tossed with pieces of our own Rangat chicken tikka, butter and the house masala.",
           img: "assets/img/chicken-tikka-maggi.jpg" }
-      ]
-    },
-    {
-      id: "starters", name: "Starters", kicker: "Char-finished on iron tawa",
-      items: [
-        { id: "seekh-kebab", name: "Shahi Seekh Kebab", price: 249, serves: "Serves 1–2", veg: false,
-          desc: "6 hand-shaped seekh kebabs, char-finished on iron tawa. Served with mint chutney.",
-          img: "assets/img/seekh-kebab.jpg" }
-      ]
-    },
-    {
-      id: "curry", name: "From the Curry Pot", kicker: "Slow-cooked with whole spices",
-      items: [
-        { id: "curry-solo", name: "Shahi Chicken Curry — Solo", price: 199, serves: "Serves 1", veg: false,
-          desc: "2 pieces in rich onion-tomato gravy, slow-cooked with whole spices.",
-          img: "assets/img/chicken-curry.jpg" },
-        { id: "curry-half", name: "Shahi Chicken Curry — Half", price: 379, serves: "Serves 1–2", veg: false,
-          desc: "4 pieces, in rich onion-tomato gravy, slow-cooked with whole spices.",
-          img: "assets/img/chicken-curry.jpg" },
-        { id: "curry-full", name: "Shahi Chicken Curry — Full", price: 699, serves: "Serves 3–4", veg: false,
-          desc: "8 pieces, family-size pot in rich onion-tomato gravy, slow-cooked with whole spices.",
-          img: "assets/img/chicken-curry.jpg" }
       ]
     },
     {
