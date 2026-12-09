@@ -358,21 +358,26 @@
     toastTimer = setTimeout(function () { t.classList.remove("on"); }, 1800);
   }
 
-  /* ---------- kitchen hours (IST) — Lunch 12PM, Dinner 7PM, Tuesday closed ---------- */
+  /* ---------- kitchen hours (IST) — Wed–Mon lunch 12–4 PM, dinner 7 PM–12 AM;
+     Sat–Sun continuous 12 PM–12 AM; Tuesday closed ---------- */
   function hours() {
     var now = new Date();
     var ist = new Date(now.getTime() + (now.getTimezoneOffset() + 330) * 60000);
     var day = ist.getDay(), h = ist.getHours();
     var pill = el("status"), label = el("statusText");
     if (day === 2) { pill.classList.add("shut"); label.textContent = "Closed Tuesdays"; return; }
+    var weekend = day === 0 || day === 6;
     var lunch = h >= 12 && h < 16;
-    var dinner = h >= 19 && h < 23;
-    if (lunch || dinner) {
+    var dinner = h >= 19;
+    if (weekend && h >= 12) {
+      pill.classList.remove("shut");
+      label.textContent = "Open till 12 AM";
+    } else if (lunch || dinner) {
       pill.classList.remove("shut");
       label.textContent = lunch ? "Lunch service on" : "Dinner service on";
     } else {
       pill.classList.add("shut");
-      label.textContent = h < 12 ? "Opens 12 PM" : (h < 19 ? "Dinner from 7 PM" : "Closed · Opens 12 PM");
+      label.textContent = h < 12 ? "Opens 12 PM" : "Dinner from 7 PM";
     }
   }
 
