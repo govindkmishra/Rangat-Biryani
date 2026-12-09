@@ -28,25 +28,25 @@ window.RANGAT_MENU = {
       items: [
         { id: "rangat-199", name: "The Rangat 199", price: 199, serves: "Serves 1", veg: false, tag: "Direct Only",
           desc: "Solo Rangat (300g, 2 pieces, 1 egg, raita &amp; onion) with a chilled cold drink. Our classic, for one.",
-          img: "assets/img/solo-rangat.jpg" },
+          img: "assets/img/combo-rangat-199.jpg" },
         { id: "solo-kebab-combo", name: "Solo Kebab Combo", price: 299, serves: "Serves 1", veg: false, tag: "Direct Only",
           desc: "Solo Rangat biryani (300g, 2 pieces, 1 egg, raita &amp; onion) + 3 Shahi Seekh Kebabs + a chilled cold drink.",
-          img: "assets/img/seekh-kebab.jpg" },
+          img: "assets/img/combo-solo-kebab-combo.jpg" },
         { id: "egg-curry-meal", name: "Mughlai Egg Curry Meal", price: 249, serves: "Serves 1", veg: false, tag: "Direct Only",
           desc: "Mughlai Egg Curry (2 eggs) with 4 butter tawa rotis and onion-lemon salad. A complete meal for one.",
-          img: "assets/img/egg-curry.jpg" },
+          img: "assets/img/combo-egg-curry-meal.jpg" },
         { id: "shahi-curry-meal", name: "Shahi Curry Meal", price: 269, serves: "Serves 1", veg: false, tag: "Direct Only",
           desc: "Shahi Chicken Curry (2 pieces) with 4 butter tawa rotis and a gulab jamun to finish.",
-          img: "assets/img/chicken-curry.jpg" },
+          img: "assets/img/combo-shahi-curry-meal.jpg" },
         { id: "late-night-fix", name: "Late-Night Fix", price: 159, serves: "Serves 1", veg: false, tag: "Late Night",
           desc: "Egg Bhurji Maggi with a chilled cold drink. Available 10–11 PM.",
-          img: "assets/img/egg-bhurji-maggi.jpg" },
+          img: "assets/img/combo-late-night-fix.jpg" },
         { id: "nawab-duo", name: "Nawab Duo", price: 449, serves: "Serves 2", veg: false, tag: "For Two",
           desc: "Nawab’s Feast (500g, 4 pieces) with 3 Shahi Seekh Kebabs and 2 cold drinks. Dinner for two.",
-          img: "assets/img/nawab-feast.jpg" },
+          img: "assets/img/combo-nawab-duo.jpg" },
         { id: "sunday-dawat", name: "Sunday Dawat", price: 849, serves: "Serves 4–5", veg: false, tag: "Family Feast",
           desc: "The Rangat Table (1kg, 6 pieces) with 6 Shahi Seekh Kebabs and 4 gulab jamuns. Weekends only.",
-          img: "assets/img/rangat-table.jpg" }
+          img: "assets/img/combo-sunday-dawat.jpg" }
       ]
     },
     {
