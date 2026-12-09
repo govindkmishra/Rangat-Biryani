@@ -260,7 +260,23 @@
         payOpt("upi", "UPI on delivery", "Scan and pay at the door.") +
       "</div>" +
       savingsBox(subtotal(), grand()) +
+      hoursNote() +
       '<p class="acct-fine">We confirm every order on WhatsApp before the degchi goes on. Fresh dum takes about an hour.</p>';
+  }
+  /* Kitchen runs 6–11 PM. Outside that, only advance orders of ₹649+ with 2 hrs notice. */
+  function hoursNote() {
+    var H = window.RangatHours;
+    if (!H) return "";
+    var k = H.now();
+    if (k.open) return "";
+    var big = subtotal() >= H.ADVANCE_MIN;
+    var msg = k.tuesday
+      ? "We're closed on Tuesdays. Send your order and we'll confirm it for Wednesday evening (6–11 PM)."
+      : big
+        ? "The kitchen is closed right now (open 6–11 PM). Orders of ₹649+ can be cooked outside these hours with 2 hours' notice — mention your preferred time on WhatsApp."
+        : "The kitchen is open 6–11 PM. Your order will be cooked once we open" + (k.h >= 23 ? " tomorrow evening" : " at 6 PM") +
+          ". Orders of ₹649+ can be prepared earlier with 2 hours' notice.";
+    return '<div class="ck-warn">' + msg + "</div>";
   }
   function payOpt(id, title, sub) {
     return '<label class="pick' + (payMode === id ? " on" : "") + '">' +

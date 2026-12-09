@@ -13,7 +13,7 @@ Single-page storefront for **Rangat Biryani**, a home kitchen in Uttam Nagar, Ne
 - **Full menu** in eight filterable sections, rendered from a single data file
 - **Cart** with quantity steppers, persisted in `localStorage`
 - **WhatsApp checkout** — builds a pre-filled order message and opens a chat
-- **Live kitchen status** — reads IST time and shows lunch / dinner / closed (Tuesdays off)
+- **Live kitchen status** — reads IST time and shows open (6–11 PM) / closed (Tuesdays off)
 - Fully responsive, keyboard accessible, honours `prefers-reduced-motion`
 
 ---
@@ -24,8 +24,7 @@ Single-page storefront for **Rangat Biryani**, a home kitchen in Uttam Nagar, Ne
 |---|---|
 | **Address** | E-Block, Mansaram Park, Uttam Nagar, New Delhi 110059 |
 | **Phone / WhatsApp** | +91 98705 43242 |
-| **Lunch** | From 12:00 PM |
-| **Dinner** | From 7:00 PM |
+| **Hours** | 6:00 PM – 11:00 PM (advance orders ₹649+ with 2 hrs notice) |
 | **Closed** | Tuesdays |
 | **Free delivery** | Within 2 km |
 | **Prep time** | Fresh dum, approx. 1 hour |

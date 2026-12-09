@@ -358,27 +358,22 @@
     toastTimer = setTimeout(function () { t.classList.remove("on"); }, 1800);
   }
 
-  /* ---------- kitchen hours (IST) — Wed–Mon lunch 12–4 PM, dinner 7 PM–12 AM;
-     Sat–Sun continuous 12 PM–12 AM; Tuesday closed ---------- */
-  function hours() {
+  /* ---------- kitchen hours (IST) — evenings 6–11 PM, Tuesday closed.
+     Outside hours: advance orders of ₹649+ (The Rangat Table or more) with 2 hrs notice. ---------- */
+  function kitchenOpen() {
     var now = new Date();
     var ist = new Date(now.getTime() + (now.getTimezoneOffset() + 330) * 60000);
     var day = ist.getDay(), h = ist.getHours();
+    return { open: day !== 2 && h >= 18 && h < 23, tuesday: day === 2, h: h };
+  }
+  window.RangatHours = { now: kitchenOpen, ADVANCE_MIN: 649 };
+  function hours() {
+    var k = kitchenOpen();
     var pill = el("status"), label = el("statusText");
-    if (day === 2) { pill.classList.add("shut"); label.textContent = "Closed Tuesdays"; return; }
-    var weekend = day === 0 || day === 6;
-    var lunch = h >= 12 && h < 16;
-    var dinner = h >= 19;
-    if (weekend && h >= 12) {
-      pill.classList.remove("shut");
-      label.textContent = "Open till 12 AM";
-    } else if (lunch || dinner) {
-      pill.classList.remove("shut");
-      label.textContent = lunch ? "Lunch service on" : "Dinner service on";
-    } else {
-      pill.classList.add("shut");
-      label.textContent = h < 12 ? "Opens 12 PM" : "Dinner from 7 PM";
-    }
+    if (k.tuesday) { pill.classList.add("shut"); label.textContent = "Closed Tuesdays"; return; }
+    if (k.open) { pill.classList.remove("shut"); label.textContent = "Open till 11 PM"; return; }
+    pill.classList.add("shut");
+    label.textContent = k.h < 18 ? "Opens 6 PM" : "Closed · Opens 6 PM";
   }
 
   /* ---------- mobile nav ---------- */

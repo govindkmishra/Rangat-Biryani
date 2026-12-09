@@ -29,9 +29,6 @@ window.RANGAT_MENU = {
         { id: "rangat-199", name: "The Rangat 199", price: 199, serves: "Serves 1", veg: false, tag: "Direct Only",
           desc: "Solo Rangat (300g, 2 pieces, 1 egg, raita &amp; onion) with a chilled cold drink. Our classic, for one.",
           img: "assets/img/solo-rangat.jpg" },
-        { id: "lunch-mini", name: "Lunch Mini", price: 149, serves: "Serves 1", veg: false, tag: "Lunch Only",
-          desc: "Rangat Mini Bowl (200g, 1 piece, raita &amp; onion) with a cold drink. Available 12–4 PM.",
-          img: "assets/img/solo-rangat.jpg" },
         { id: "solo-kebab-combo", name: "Solo Kebab Combo", price: 299, serves: "Serves 1", veg: false, tag: "Direct Only",
           desc: "Solo Rangat biryani (300g, 2 pieces, 1 egg, raita &amp; onion) + 3 Shahi Seekh Kebabs + a chilled cold drink.",
           img: "assets/img/seekh-kebab.jpg" },
@@ -42,7 +39,7 @@ window.RANGAT_MENU = {
           desc: "Shahi Chicken Curry (2 pieces) with 4 butter tawa rotis and a gulab jamun to finish.",
           img: "assets/img/chicken-curry.jpg" },
         { id: "late-night-fix", name: "Late-Night Fix", price: 159, serves: "Serves 1", veg: false, tag: "Late Night",
-          desc: "Egg Bhurji Maggi with a chilled cold drink. Available after 10 PM.",
+          desc: "Egg Bhurji Maggi with a chilled cold drink. Available 10–11 PM.",
           img: "assets/img/egg-bhurji-maggi.jpg" },
         { id: "nawab-duo", name: "Nawab Duo", price: 449, serves: "Serves 2", veg: false, tag: "For Two",
           desc: "Nawab’s Feast (500g, 4 pieces) with 3 Shahi Seekh Kebabs and 2 cold drinks. Dinner for two.",
@@ -94,13 +91,7 @@ window.RANGAT_MENU = {
       items: [
         { id: "seekh-kebab", name: "Shahi Seekh Kebab", price: 249, serves: "Serves 1–2", veg: false,
           desc: "6 seekh kebabs, char-finished on iron tawa. Served with mint chutney.",
-          img: "assets/img/seekh-kebab.jpg" },
-        { id: "chicken-burger", name: "Rangat Chicken Burger", price: 129, serves: "Serves 1", veg: false, tag: "Must Try",
-          desc: "Crispy chicken patty, tawa-toasted bun, house chutney mayo, fresh onion rings, lettuce &amp; a hit of green chilli.",
-          img: "assets/img/chicken-burger.jpg" },
-        { id: "cheese-chicken-burger", name: "Rangat Cheese Chicken Burger", price: 159, serves: "Serves 1", veg: false,
-          desc: "Crispy chicken patty under a melted cheese blanket, tawa-toasted bun, house chutney mayo, pickled onion &amp; jalapeño.",
-          img: "assets/img/cheese-chicken-burger.jpg" }
+          img: "assets/img/seekh-kebab.jpg" }
       ]
     },
     {
