@@ -28,7 +28,7 @@ Single-page storefront for **Rangat Biryani**, a home kitchen in Uttam Nagar, Ne
 | **Closed** | Tuesdays |
 | **Free delivery** | Within 2 km |
 | **Prep time** | Fresh dum, approx. 1 hour |
-| **Zomato rating** | 4.2 ★ |
+| **Zomato rating** | 4.3 ★ |
 
 ---
 
@@ -233,7 +233,7 @@ Add a file named `CNAME` at the repository root containing just your domain (e.g
 
 ## Notes
 
-- Zomato and Swiggy buttons currently point at `#`. Replace the `href` values in `index.html` (Find Us section and footer) once the listing URLs are live.
+- Zomato, Swiggy and Ownly buttons currently point at `#`. Replace the `href` values in `index.html` (Find Us section and footer) once the listing URLs are live.
 - Every menu item now has real photography in `assets/img/`. The drawn SVG fallback still exists in `app.js` for any future item added without a photo.
 - The cart is stored per-browser in `localStorage` under `rangat_cart_v4`. There is no backend; orders go out over WhatsApp.
 

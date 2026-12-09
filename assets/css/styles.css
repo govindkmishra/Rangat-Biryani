@@ -277,6 +277,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opac
 .chan.wa:hover{color:#07301A}
 .chan.zo{background:#CB202D}
 .chan.sw{background:#FC8019}
+.chan.ow{background:var(--ink-3);border:1px solid var(--gold,#E8B04B);color:var(--cream)}
+.chan.ow:hover{color:var(--cream)}
 .chan.ph{background:var(--ink-3);border:1px solid var(--line-2);color:var(--cream)}
 .chan.ph:hover{color:var(--cream)}
 .radar{aspect-ratio:1;border:1px solid var(--line);border-radius:24px;background:var(--ink-3);position:relative;overflow:hidden;display:grid;place-items:center}
