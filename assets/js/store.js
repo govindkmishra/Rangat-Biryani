@@ -61,11 +61,26 @@
     KITCHEN: KITCHEN,
 
     /* ---------- session ---------- */
+    /* No sign-in: every device gets its own profile automatically, so a
+       customer can order straight away. Name and mobile are asked for once,
+       at checkout, and remembered for next time. */
     current: function () {
-      var phone = read(K_SESSION, null);
-      if (!phone) return null;
-      return accounts()[phone] || null;
+      var key = read(K_SESSION, null);
+      var all = accounts();
+      if (key && all[key]) return all[key];
+      key = "device";
+      if (!all[key]) {
+        all[key] = { key: key, phone: "", name: "", email: "", addresses: [], orders: [],
+          firstOfferUsed: false, joined: Date.now() };
+        saveAccounts(all);
+      }
+      write(K_SESSION, key);
+      return all[key];
     },
+    saveDetails: function (name, phone) {
+      return Store.update({ name: String(name || "").trim(), phone: normalisePhone(phone) });
+    },
+    validPhone: function (p) { return normalisePhone(p).length === 10; },
     isLoggedIn: function () { return !!Store.current(); },
 
     signup: function (name, phone, password, email) {
@@ -105,9 +120,10 @@
       var acc = Store.current();
       if (!acc) return null;
       var all = accounts();
-      Object.keys(fields).forEach(function (k) { all[acc.phone][k] = fields[k]; });
+      var key = read(K_SESSION, null);
+      Object.keys(fields).forEach(function (k) { all[key][k] = fields[k]; });
       saveAccounts(all);
-      return all[acc.phone];
+      return all[key];
     },
 
     changePassword: function (oldPw, newPw) {

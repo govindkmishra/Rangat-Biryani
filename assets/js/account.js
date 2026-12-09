@@ -84,8 +84,7 @@
 
   /* ---------------- account panel ---------------- */
   function openAccount(tab) {
-    if (!S.isLoggedIn()) { openAuth("login", function () { openAccount(tab); }); return; }
-    acctTab = tab || "profile";
+    acctTab = tab || "orders";
     renderAccount();
     el("acctPanel").classList.add("open");
   }
@@ -94,20 +93,21 @@
   function renderAccount() {
     var acc = S.current();
     if (!acc) { closeAccount(); return; }
-    var tabs = [["profile", "Profile"], ["addresses", "Addresses"], ["orders", "Orders"]];
+    var tabs = [["orders", "Orders"], ["addresses", "Addresses"], ["profile", "My details"]];
+    var shown = acc.name ? acc.name : "Your orders";
     var body =
       acctTab === "profile" ? profileTab(acc) :
       acctTab === "addresses" ? addressTab(acc) : orderTab(acc);
 
     el("acctPanel").innerHTML =
       '<div class="scrim" data-xacct></div>' +
-      '<aside class="panel acct" role="dialog" aria-label="My account">' +
+      '<aside class="panel acct" role="dialog" aria-label="My orders">' +
         '<div class="acct-top">' +
           '<button class="x" data-xacct aria-label="Close">✕</button>' +
           '<div class="acct-id">' +
-            '<span class="acct-av">' + esc(acc.name.trim().charAt(0)) + "</span>" +
-            "<div><h3>" + esc(acc.name) + "</h3>" +
-            '<span class="acct-ph">+91 ' + esc(acc.phone) + "</span></div>" +
+            '<span class="acct-av">' + esc((acc.name.trim() || "R").charAt(0)) + "</span>" +
+            "<div><h3>" + esc(shown) + "</h3>" +
+            (acc.phone ? '<span class="acct-ph">+91 ' + esc(acc.phone) + "</span>" : "") + "</div>" +
           "</div>" +
           '<div class="acct-quick">' +
             '<div><b>' + acc.orders.length + "</b><span>Orders</span></div>" +
@@ -119,7 +119,6 @@
           }).join("") + "</div>" +
         "</div>" +
         '<div class="acct-body">' + body + "</div>" +
-        '<div class="acct-foot"><button class="btn btn-line" id="acLogout">Sign out</button></div>' +
       "</aside>";
 
     el("acctPanel").querySelectorAll("[data-xacct]").forEach(function (b) {
@@ -128,9 +127,6 @@
     el("acctPanel").querySelectorAll("[data-atab]").forEach(function (b) {
       b.addEventListener("click", function () { acctTab = b.getAttribute("data-atab"); renderAccount(); });
     });
-    el("acLogout").addEventListener("click", function () {
-      S.logout(); closeAccount(); syncNav(); toast("Signed out");
-    });
     wireTab(acc);
   }
 
@@ -138,17 +134,11 @@
     var joined = new Date(acc.joined).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
     return '<div class="fields">' +
         '<label class="fl"><span>Full name</span><input id="pfName" type="text" value="' + esc(acc.name) + '" /></label>' +
-        '<label class="fl"><span>Mobile number</span><input type="tel" value="+91 ' + esc(acc.phone) + '" disabled /></label>' +
+        '<label class="fl"><span>Mobile number</span><input id="pfPhone" type="tel" inputmode="numeric" value="' + esc(acc.phone) + '" placeholder="10-digit number" /></label>' +
         '<label class="fl"><span>Email</span><input id="pfEmail" type="email" value="' + esc(acc.email) + '" placeholder="you@example.com" /></label>' +
         '<button class="btn btn-gold" id="pfSave">Save changes</button>' +
       "</div>" +
-      '<div class="acct-sep">Password</div>' +
-      '<div class="fields">' +
-        '<label class="fl"><span>Current password</span><input id="pfOld" type="password" placeholder="••••" /></label>' +
-        '<label class="fl"><span>New password</span><input id="pfNew" type="password" placeholder="At least 4 characters" /></label>' +
-        '<button class="btn btn-line" id="pfPw">Update password</button>' +
-      "</div>" +
-      '<p class="acct-fine">Customer since ' + joined + ". Details are stored on this device only.</p>";
+      '<p class="acct-fine">Customer since ' + joined + ". No account or password — your details are stored on this device only.</p>";
   }
 
   function addressTab(acc) {
@@ -226,13 +216,11 @@
   function wireTab(acc) {
     if (acctTab === "profile") {
       el("pfSave").addEventListener("click", function () {
+        var ph = el("pfPhone").value;
+        if (ph.trim() && !S.validPhone(ph)) { toast("Enter a 10-digit mobile number"); return; }
         S.update({ name: el("pfName").value.trim() || acc.name, email: el("pfEmail").value.trim() });
-        syncNav(); renderAccount(); toast("Profile updated");
-      });
-      el("pfPw").addEventListener("click", function () {
-        var r = S.changePassword(el("pfOld").value, el("pfNew").value);
-        toast(r.error || "Password updated");
-        if (!r.error) renderAccount();
+        if (ph.trim()) S.saveDetails(el("pfName").value.trim() || acc.name, ph);
+        syncNav(); renderAccount(); toast("Details updated");
       });
     }
     if (acctTab === "addresses") {
@@ -326,10 +314,12 @@
     var acc = S.current();
     var btn = el("acctBtn");
     if (!btn) return;
-    btn.innerHTML = acc
-      ? '<span class="nav-av">' + esc(acc.name.trim().charAt(0)) + "</span><span>" + esc(acc.name.split(" ")[0]) + "</span>"
-      : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg><span>Sign in</span>';
-    btn.setAttribute("aria-label", acc ? "My account" : "Sign in");
+    /* No sign-in: the button only appears once this device has an order to show. */
+    var has = acc && acc.orders.length > 0;
+    btn.hidden = !has;
+    btn.style.display = has ? "" : "none";
+    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span>My orders</span>';
+    btn.setAttribute("aria-label", "My orders");
   }
 
   function toast(msg) {
@@ -341,13 +331,13 @@
   }
 
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") { closeAuth(); closeAccount(); }
+    if (e.key === "Escape") closeAccount();
   });
   el("acctBtn").addEventListener("click", function () {
-    if (S.isLoggedIn()) openAccount("profile"); else openAuth("login");
+    openAccount("orders");
   });
   var fa = el("footAcct");
-  if (fa) fa.addEventListener("click", function (e) { e.preventDefault(); openAccount("profile"); });
+  if (fa) fa.addEventListener("click", function (e) { e.preventDefault(); openAccount("orders"); });
 
   syncNav();
 

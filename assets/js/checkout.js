@@ -16,6 +16,7 @@
   var payMode = "cod";
   var locating = false;
   var placed = null;
+  var custName = "", custPhone = "";
 
   function cartItems() {
     var c = window.Rangat.cart;
@@ -35,10 +36,9 @@
   /* ---------------- open / close ---------------- */
   function open() {
     if (!cartItems().length) return;
-    if (!S.isLoggedIn()) {
-      A.openAuth("login", function () { open(); });
-      return;
-    }
+    var me = S.current();
+    custName = me.name || "";
+    custPhone = me.phone || "";
     step = 1;
     offerOn = true;
     offer = S.eligibleOffer(subtotal());
@@ -148,7 +148,13 @@
         "</span></label>";
     }).join("");
 
-    return '<h3>Where should it go?</h3>' +
+    return '<h3>Who\'s it for?</h3>' +
+      '<p class="ck-sub">No sign-up needed. We only need this so the rider can reach you — it\'s remembered on this device for next time.</p>' +
+      '<div class="fields">' +
+        '<label class="fl"><span>Your name</span><input id="ckName" type="text" autocomplete="name" placeholder="Your name" value="' + esc(custName) + '" /></label>' +
+        '<label class="fl"><span>Mobile number</span><input id="ckPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit number" value="' + esc(custPhone) + '" /></label>' +
+      "</div>" +
+      '<h3 style="margin-top:22px">Where should it go?</h3>' +
       '<p class="ck-sub">We measure from the kitchen in Mansaram Park. Inside ' + S.FREE_RADIUS_KM +
         ' km delivery is on us; past that you pay the partner\'s actual fare.</p>' +
       (saved ? '<div class="picks">' + saved + "</div>" : "") +
@@ -313,6 +319,8 @@
     if (next) next.addEventListener("click", advance);
 
     if (step === 1) {
+      el("ckName").addEventListener("input", function () { custName = this.value; });
+      el("ckPhone").addEventListener("input", function () { custPhone = this.value; });
       el("ckOvl").querySelectorAll('input[name="ckaddr"]').forEach(function (r) {
         r.addEventListener("change", function () {
           var acc = S.current();
@@ -412,6 +420,9 @@
 
   function advance() {
     if (step === 1) {
+      if (custName.trim().length < 2) { toast("Add your name so we know who it's for"); el("ckName").focus(); return; }
+      if (!S.validPhone(custPhone)) { toast("Enter a 10-digit mobile number for the rider"); el("ckPhone").focus(); return; }
+      S.saveDetails(custName, custPhone);
       if (!chosenAddr) { toast("Pick or add a delivery address"); return; }
       if (delivery && !delivery.inRange) { toast("That address is outside our range — call the kitchen"); return; }
       offer = S.eligibleOffer(subtotal());
