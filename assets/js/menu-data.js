@@ -46,7 +46,10 @@ window.RANGAT_MENU = {
           img: "assets/img/combo-nawab-duo.jpg" },
         { id: "sunday-dawat", name: "Sunday Dawat", price: 849, serves: "Serves 4–5", veg: false, tag: "Family Feast",
           desc: "The Rangat Table (1kg, 6 pieces) with 6 Shahi Seekh Kebabs and 4 gulab jamuns. Weekends only.",
-          img: "assets/img/combo-sunday-dawat.jpg" }
+          img: "assets/img/combo-sunday-dawat.jpg" },
+        { id: "dastarkhwan", name: "The Dastarkhwan", price: 749, serves: "Serves 4", veg: false, tag: "Family of 4",
+          desc: "Nawab’s Feast (500g, 4 pieces) with Shahi Chicken Curry (4 pieces), 8 butter tawa rotis and 4 gulab jamuns. Complete family dinner.",
+          img: "assets/img/combo-dastarkhwan.jpg" }
       ]
     },
     {
