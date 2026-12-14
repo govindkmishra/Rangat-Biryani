@@ -348,6 +348,13 @@
     });
   });
 
+  document.querySelectorAll("[data-open-cat]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      var tab = document.querySelector('#tabs .tab[data-cat="' + a.getAttribute("data-open-cat") + '"]');
+      if (tab) tab.click();
+    });
+  });
+
   /* ---------- toast ---------- */
   var toastTimer;
   function toast(msg) {
