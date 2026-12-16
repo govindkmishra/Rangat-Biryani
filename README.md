@@ -8,7 +8,7 @@ Single-page storefront for **Rangat Biryani**, a home kitchen in Uttam Nagar, Ne
 
 ## What's in it
 
-- **Hero carousel** — brand slide plus clickable banners (The Dastarkhwan, Nawab Duo, Sunday Dawat, 25% off the first order, free 1 km delivery)
+- **Hero carousel** — brand slide plus clickable banners (The Dastarkhwan, Nawab Duo, 25% off the first order, free 1 km delivery)
 - **Why-order-direct section** — side-by-side app vs direct bill showing the real saving
 - **Full menu** in eight filterable sections, rendered from a single data file
 - **Cart** with quantity steppers, persisted in `localStorage`
