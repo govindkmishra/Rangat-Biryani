@@ -24,7 +24,7 @@ window.RANGAT_MENU = {
     },
     {
       id: "combos", name: "Direct-Only Combos", kicker: "Only when you order here — limited time",
-      note: "Not available on any delivery app.",
+      note: "Not available on any delivery app. Already at a reduced price, so no other offer applies to combos.",
       items: [
         { id: "solo-kebab-combo", name: "Solo Kebab Combo", price: 269, serves: "Serves 1", veg: false, tag: "Direct Only",
           desc: "Solo Rangat biryani (300g, 2 pieces, 1 egg, raita &amp; onion) + 3 Shahi Seekh Kebabs + a chilled cold drink.",
