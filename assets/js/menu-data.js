@@ -23,7 +23,7 @@ window.RANGAT_MENU = {
       ]
     },
     {
-      id: "combos", name: "Direct-Only Combos", kicker: "Only when you order here — limited time",
+      id: "combos", name: "Direct-Only Combos", kicker: "Only when you order here — already at a reduced price, so no other offer applies",
       note: "Not available on any delivery app. Already at a reduced price, so no other offer applies to combos.",
       items: [
         { id: "solo-kebab-combo", name: "Solo Kebab Combo", price: 269, serves: "Serves 1", veg: false, tag: "Direct Only",
