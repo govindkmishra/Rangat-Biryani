@@ -34,7 +34,7 @@
         "<h3>" + (isLogin ? "Welcome back" : "Join the darbar") + "</h3>" +
         '<p class="auth-sub">' + (isLogin
           ? "Sign in to reuse your addresses and track past orders."
-          : "New here? Your first order gets 25% off, up to ₹75.") + "</p>" +
+          : "New here? Your first order gets 25% off, with no upper limit.") + "</p>" +
         (err ? '<div class="form-err">' + esc(err) + "</div>" : "") +
         '<div class="fields">' +
           (isLogin ? "" :

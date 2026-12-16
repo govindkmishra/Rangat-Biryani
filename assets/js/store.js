@@ -218,15 +218,15 @@
     /* ---------- offers ---------- */
     /* From 17 Dec 2026 direct prices are already reduced, so there is no
        standing repeat discount. 25% is once per account on the first order,
-       capped at Rs 75 and not counted on combos. The Rs 250 bulk offer was
+       with no upper limit (cap removed 16 Dec 2026), not counted on combos. The Rs 250 bulk offer was
        dropped on 16 Dec 2026. */
-    FIRST_CAP: 75,
+    FIRST_CAP: 0, // 0 = no cap
     offerRules: function () {
       var acc = Store.current();
       var isFirst = acc && !acc.firstOfferUsed && acc.orders.length === 0;
       return [
-        { code: "FIRST25", label: "25% off — first order (up to ₹75)", kind: "pct", value: 25, min: 199, cap: Store.FIRST_CAP, noCombos: true,
-          note: "One-time only, on your first order. Up to ₹75 off; combos not included.", available: !!isFirst }
+        { code: "FIRST25", label: "25% off — first order", kind: "pct", value: 25, min: 199, cap: Store.FIRST_CAP, noCombos: true,
+          note: "One-time only, on your first order. No upper limit; combos not included.", available: !!isFirst }
       ];
     },
 
