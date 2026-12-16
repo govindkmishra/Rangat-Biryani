@@ -218,17 +218,15 @@
     /* ---------- offers ---------- */
     /* From 17 Dec 2026 direct prices are already reduced, so there is no
        standing repeat discount. 25% is once per account on the first order,
-       capped at Rs 75 and not counted on combos; big orders can take a flat
-       Rs 250 instead, whichever is worth more to the customer. */
+       capped at Rs 75 and not counted on combos. The Rs 250 bulk offer was
+       dropped on 16 Dec 2026. */
     FIRST_CAP: 75,
     offerRules: function () {
       var acc = Store.current();
       var isFirst = acc && !acc.firstOfferUsed && acc.orders.length === 0;
       return [
         { code: "FIRST25", label: "25% off — first order (up to ₹75)", kind: "pct", value: 25, min: 199, cap: Store.FIRST_CAP, noCombos: true,
-          note: "One-time only, on your first order. Up to ₹75 off; combos not included.", available: !!isFirst },
-        { code: "BULK250", label: "₹250 off — bulk order", kind: "flat", value: 250, min: 1500,
-          note: "Party trays, office lunches, big family nights.", available: true }
+          note: "One-time only, on your first order. Up to ₹75 off; combos not included.", available: !!isFirst }
       ];
     },
 

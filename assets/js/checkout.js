@@ -204,7 +204,7 @@
         : "") +
       savingsBox(sub, Math.max(0, sub - d) + deliveryFee()) +
       (first
-        ? '<p class="acct-fine">The 25% is single-use, up to ₹75, and not counted on combos. After that you simply pay our reduced direct prices, and orders over ₹1,500 can take ₹250 off.</p>'
+        ? '<p class="acct-fine">The 25% is single-use, up to ₹75, and not counted on combos. After that you simply pay our reduced direct prices.</p>'
         : "");
   }
 
