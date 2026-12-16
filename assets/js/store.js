@@ -216,25 +216,40 @@
     },
 
     /* ---------- offers ---------- */
-    /* Three rules. 25% is once per account on the first order; after that the
-       standing 10% applies, and big orders can take a flat ₹250 instead —
-       whichever is worth more to the customer wins automatically. */
+    /* From 17 Dec 2026 direct prices are already reduced, so there is no
+       standing repeat discount. 25% is once per account on the first order,
+       capped at Rs 75 and not counted on combos; big orders can take a flat
+       Rs 250 instead, whichever is worth more to the customer. */
+    FIRST_CAP: 75,
     offerRules: function () {
       var acc = Store.current();
       var isFirst = acc && !acc.firstOfferUsed && acc.orders.length === 0;
       return [
-        { code: "FIRST25", label: "25% off — first-time customer", kind: "pct", value: 25, min: 199,
-          note: "One-time only, on your first order.", available: !!isFirst },
+        { code: "FIRST25", label: "25% off — first order (up to ₹75)", kind: "pct", value: 25, min: 199, cap: Store.FIRST_CAP, noCombos: true,
+          note: "One-time only, on your first order. Up to ₹75 off; combos not included.", available: !!isFirst },
         { code: "BULK250", label: "₹250 off — bulk order", kind: "flat", value: 250, min: 1500,
-          note: "Party trays, office lunches, big family nights.", available: true },
-        { code: "REGULAR10", label: "10% off — every order", kind: "pct", value: 10, min: 0,
-          note: "Our standing discount. No code, no minimum.", available: !isFirst }
+          note: "Party trays, office lunches, big family nights.", available: true }
       ];
+    },
+
+    /* Cart value that a percentage offer counts: combos are left out. */
+    nonComboSubtotal: function (subtotal) {
+      var cart = (window.Rangat && window.Rangat.cart) || null;
+      var menu = window.RANGAT_MENU;
+      if (!cart || !menu) return subtotal;
+      var combo = {};
+      menu.sections.forEach(function (sec) { if (sec.id === "combos") sec.items.forEach(function (i) { combo[i.id] = true; }); });
+      return Object.keys(cart).reduce(function (s, k) {
+        var i = cart[k]; return combo[i.id] ? s : s + i.qty * i.price;
+      }, 0);
     },
 
     offerValue: function (rule, subtotal) {
       if (!rule) return 0;
-      return rule.kind === "flat" ? rule.value : Math.round(subtotal * rule.value / 100);
+      if (rule.kind === "flat") return rule.value;
+      var base = rule.noCombos ? Store.nonComboSubtotal(subtotal) : subtotal;
+      var v = Math.round(base * rule.value / 100);
+      return rule.cap ? Math.min(v, rule.cap) : v;
     },
 
     /* Best offer the cart currently qualifies for. */
@@ -248,7 +263,7 @@
           return Store.offerValue(b, subtotal) > Store.offerValue(a, subtotal) ? b : a;
         });
         return {
-          code: best.code, label: best.label, kind: best.kind, pct: best.kind === "pct" ? best.value : 0,
+          code: best.code, label: best.label, kind: best.kind, pct: best.kind === "pct" ? best.value : 0, cap: best.cap || 0, noCombos: !!best.noCombos,
           amount: Store.offerValue(best, subtotal), min: best.min, note: best.note,
           eligible: true, blocker: ""
         };
