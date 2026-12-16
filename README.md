@@ -8,7 +8,7 @@ Single-page storefront for **Rangat Biryani**, a home kitchen in Uttam Nagar, Ne
 
 ## What's in it
 
-- **Hero carousel** — brand slide plus clickable banners (The Dastarkhwan, Nawab Duo, Sunday Dawat, 25% first order up to ₹75, free 2 km delivery)
+- **Hero carousel** — brand slide plus clickable banners (The Dastarkhwan, Nawab Duo, Sunday Dawat, 25% first order up to ₹75, free 1 km delivery)
 - **Why-order-direct section** — side-by-side app vs direct bill showing the real saving
 - **Full menu** in eight filterable sections, rendered from a single data file
 - **Cart** with quantity steppers, persisted in `localStorage`
@@ -26,7 +26,7 @@ Single-page storefront for **Rangat Biryani**, a home kitchen in Uttam Nagar, Ne
 | **Phone / WhatsApp** | +91 98705 43242 |
 | **Hours** | 6:00 PM – 11:00 PM (advance orders ₹649+ with 2 hrs notice) |
 | **Closed** | Tuesdays |
-| **Free delivery** | Within 2 km |
+| **Free delivery** | Within 1 km |
 | **Prep time** | Fresh dum, approx. 1 hour |
 | **Zomato rating** | 4.3 ★ |
 
@@ -71,8 +71,8 @@ Distance is measured from the kitchen coordinates in `store.js` (`KITCHEN`). The
 
 | Distance | Partner | Fare |
 |---|---|---|
-| Up to 2 km | Our own rider | Free |
-| 2–5 km | Rapido | ₹35 + ₹9/km beyond 2 km |
+| Up to 1 km | Our own rider | Free |
+| 1–5 km | Rapido | ₹35 + ₹9/km beyond 2 km |
 | 5–12 km | Porter | ₹65 + ₹12/km beyond 5 km |
 | Beyond 12 km | — | Out of range, call the kitchen |
 

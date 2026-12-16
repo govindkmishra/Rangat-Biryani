@@ -10,7 +10,7 @@
 
   /* Kitchen: E-Block, Mansaram Park, Uttam Nagar, New Delhi 110059 */
   var KITCHEN = { lat: 28.6215, lng: 77.0565 };
-  var FREE_RADIUS_KM = 2;
+  var FREE_RADIUS_KM = 1;
 
   /* Fallback list when the browser refuses geolocation. Distances are
      straight-line estimates from the kitchen, rounded conservatively. */
@@ -30,9 +30,9 @@
   /* Delivery partners by distance band. Fares are the kitchen's published
      estimates — edit these numbers when partner pricing changes. */
   var BANDS = [
-    { max: 2,  partner: "Rangat rider",  base: 0,  perKm: 0,  note: "Inside our free-delivery radius." },
-    { max: 5,  partner: "Rapido",        base: 35, perKm: 9,  note: "Booked on Rapido at the time of dispatch." },
-    { max: 12, partner: "Porter",        base: 65, perKm: 12, note: "Booked on Porter at the time of dispatch." }
+    { max: 1,  partner: "Rangat rider",  base: 0,  perKm: 0,  note: "Inside our free-delivery radius." },
+    { max: 5,  over: 2, partner: "Rapido", base: 35, perKm: 9,  note: "Booked on Rapido at the time of dispatch." },
+    { max: 12, over: 5, partner: "Porter", base: 65, perKm: 12, note: "Booked on Porter at the time of dispatch." }
   ];
 
   function read(key, fallback) {
@@ -326,7 +326,7 @@
           if (b.perKm === 0) {
             return { km: km, fee: 0, partner: b.partner, free: true, note: b.note, inRange: true };
           }
-          var billable = Math.max(0, Math.ceil(km - BANDS[i - 1].max));
+          var billable = Math.max(0, Math.ceil(km - (b.over != null ? b.over : BANDS[i - 1].max)));
           return {
             km: km,
             fee: b.base + billable * b.perKm,
