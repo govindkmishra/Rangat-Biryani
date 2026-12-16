@@ -184,7 +184,7 @@
     return "<h3>Your offer</h3>" +
       '<p class="ck-sub">Applied automatically — we pick whichever saves you the most.</p>' +
       '<div class="offer-card' + (first ? " big" : "") + (offer.eligible ? "" : " locked") + '">' +
-        '<div class="oc-pct">' + (offer.kind === "flat" ? "₹250" : offer.pct + "%") + "</div>" +
+        '<div class="oc-pct">' + offer.pct + "%" + "</div>" +
         "<div class=\"oc-i\"><h4>" + esc(offer.label) + "</h4>" +
           "<p>" + esc(offer.note) + "</p>" +
           (offer.blocker ? '<p class="oc-block">' + esc(offer.blocker) + "</p>"
@@ -204,7 +204,7 @@
         : "") +
       savingsBox(sub, Math.max(0, sub - d) + deliveryFee()) +
       (first
-        ? '<p class="acct-fine">The 25% is single-use, up to ₹75, and not counted on combos. After that you simply pay our reduced direct prices.</p>'
+        ? '<p class="acct-fine">The 25% is single-use and has no upper limit. It does not apply to combos, which are already at a reduced price. After that you simply pay our reduced direct prices.</p>'
         : "");
   }
 

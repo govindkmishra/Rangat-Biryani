@@ -8,7 +8,7 @@ Single-page storefront for **Rangat Biryani**, a home kitchen in Uttam Nagar, Ne
 
 ## What's in it
 
-- **Hero carousel** — brand slide plus clickable banners (The Dastarkhwan, Nawab Duo, Sunday Dawat, 25% first order up to ₹75, free 1 km delivery)
+- **Hero carousel** — brand slide plus clickable banners (The Dastarkhwan, Nawab Duo, 25% off the first order, free 1 km delivery)
 - **Why-order-direct section** — side-by-side app vs direct bill showing the real saving
 - **Full menu** in eight filterable sections, rendered from a single data file
 - **Cart** with quantity steppers, persisted in `localStorage`
@@ -50,9 +50,9 @@ Discarding a draft that consumed the one-time 25% offer frees the offer again.
 
 | Code | Discount | Rule |
 |---|---|---|
-| `FIRST25` | 25% | First order only, minimum ₹199, up to ₹75, combos not counted, once per account |
+| `FIRST25` | 25% | First order only, minimum ₹199, no upper limit (₹75 cap removed 16 Dec 2026), combos not counted, once per account |
 
-Rules live in `RangatStore.offerRules()` in `assets/js/store.js`. `eligibleOffer()` applies the first-order 25% (up to ₹75, combos excluded); the ₹250 bulk offer was dropped on 16 Dec 2026. There is no standing repeat discount from 17 Dec 2026: direct prices are already reduced. Offers do not stack. Once an order using `FIRST25` is placed the account's `firstOfferUsed` flag is set and the 25% never returns.
+Rules live in `RangatStore.offerRules()` in `assets/js/store.js`. `eligibleOffer()` applies the first-order 25% (no cap, combos excluded); the ₹250 bulk offer was dropped on 16 Dec 2026. There is no standing repeat discount from 17 Dec 2026: direct prices are already reduced. Offers do not stack. Once an order using `FIRST25` is placed the account's `firstOfferUsed` flag is set and the 25% never returns.
 
 ### Savings vs delivery apps
 
