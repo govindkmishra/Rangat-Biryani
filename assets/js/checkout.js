@@ -26,7 +26,7 @@
 
   function discount() {
     if (!offer || !offerOn || !offer.eligible) return 0;
-    return offer.kind === "flat" ? offer.amount : Math.round(subtotal() * offer.pct / 100);
+    return offer.kind === "flat" ? offer.amount : S.offerValue({ kind: "pct", value: offer.pct, cap: offer.cap, noCombos: offer.noCombos }, subtotal());
   }
   function deliveryFee() {
     return delivery && delivery.inRange && delivery.fee ? delivery.fee : 0;
@@ -177,7 +177,7 @@
   /* ---- step 3: offers ---- */
   function stepOffer() {
     var sub = subtotal();
-    var d = offer.kind === "flat" ? offer.amount : Math.round(sub * offer.pct / 100);
+    var d = offer.kind === "flat" ? offer.amount : S.offerValue({ kind: "pct", value: offer.pct, cap: offer.cap, noCombos: offer.noCombos }, sub);
     var first = offer.code === "FIRST25";
     var others = S.otherOffers(sub, offer.code);
 
@@ -204,7 +204,7 @@
         : "") +
       savingsBox(sub, Math.max(0, sub - d) + deliveryFee()) +
       (first
-        ? '<p class="acct-fine">The 25% is single-use. After this order every order gets the standing 10%, and orders over ₹1,500 can take ₹250 flat instead — whichever is bigger.</p>'
+        ? '<p class="acct-fine">The 25% is single-use, up to ₹75, and not counted on combos. After that you simply pay our reduced direct prices, and orders over ₹1,500 can take ₹250 off.</p>'
         : "");
   }
 

@@ -34,7 +34,7 @@
         "<h3>" + (isLogin ? "Welcome back" : "Join the darbar") + "</h3>" +
         '<p class="auth-sub">' + (isLogin
           ? "Sign in to reuse your addresses and track past orders."
-          : "New here? Your first order gets 25% off.") + "</p>" +
+          : "New here? Your first order gets 25% off, up to ₹75.") + "</p>" +
         (err ? '<div class="form-err">' + esc(err) + "</div>" : "") +
         '<div class="fields">' +
           (isLogin ? "" :
@@ -112,7 +112,7 @@
           '<div class="acct-quick">' +
             '<div><b>' + acc.orders.length + "</b><span>Orders</span></div>" +
             '<div><b>' + acc.addresses.length + "</b><span>Addresses</span></div>" +
-            '<div><b>' + (acc.firstOfferUsed || acc.orders.length ? "10%" : "25%") + "</b><span>Next discount</span></div>" +
+            '<div><b>' + (acc.firstOfferUsed || acc.orders.length ? "Best price" : "25%") + "</b><span>" + (acc.firstOfferUsed || acc.orders.length ? "Direct prices" : "First-order discount") + "</span></div>" +
           "</div>" +
           '<div class="acct-tabs">' + tabs.map(function (t) {
             return '<button class="atab' + (acctTab === t[0] ? " on" : "") + '" data-atab="' + t[0] + '">' + t[1] + "</button>";

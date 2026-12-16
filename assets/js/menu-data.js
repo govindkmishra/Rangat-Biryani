@@ -1,24 +1,24 @@
-/* Rangat Biryani — menu data. Source: Menu Data tab, Rangat Biryani Kitchen Management sheet (Dec 2026) */
+/* Rangat Biryani — menu data. Source: Menu Data tab, Rangat Biryani Kitchen Management sheet (direct prices from 17 Dec 2026) */
 window.RANGAT_MENU = {
   sections: [
     {
       id: "degchi", name: "From the Degchi", kicker: "Chicken Dum Biryani",
       note: "Fresh dum every shift. Never reheated.",
       items: [
-        { id: "mini-bowl", name: "Rangat Mini Bowl", price: 139, serves: "Serves 1", veg: false, tag: "New",
+        { id: "mini-bowl", name: "Rangat Mini Bowl", price: 119, serves: "Serves 1", veg: false, tag: "New",
           desc: "Our real saffron dum biryani, sized for one. 1 tender chicken piece in 200g of amber-gold basmati, served with raita &amp; onion.",
           img: "assets/img/solo-rangat.jpg" },
-        { id: "solo-rangat", name: "Solo Rangat", price: 179, serves: "Serves 1", veg: false,
+        { id: "solo-rangat", name: "Solo Rangat", price: 149, serves: "Serves 1", veg: false,
           desc: "300gm chicken dum biryani with 2 tender pieces, 1 boiled egg, raita &amp; onion slices.",
           img: "assets/img/solo-rangat.jpg" },
-        { id: "nawabs-feast", name: "Nawab’s Feast", price: 329, serves: "Serves 2–3", veg: false, tag: "Most Popular",
+        { id: "nawabs-feast", name: "Nawab’s Feast", price: 269, serves: "Serves 2–3", veg: false, tag: "Most Popular",
           desc: "500gm chicken dum biryani with 4 tender pieces, 1 boiled egg, raita &amp; onion slices.",
           img: "assets/img/nawab-feast.jpg" },
-        { id: "rangat-table", name: "The Rangat Table", price: 649, serves: "Serves 4–5", veg: false, tag: "Family Size",
+        { id: "rangat-table", name: "The Rangat Table", price: 499, serves: "Serves 4–5", veg: false, tag: "Family Size",
           desc: "1kg chicken dum biryani with 6 tender pieces, 2 eggs, raita &amp; onion slices. Full family dinner.",
           img: "assets/img/rangat-table.jpg" },
-        { id: "office-darbar", name: "Office Darbar Pack", price: 1199, serves: "Serves 8–10", veg: false, tag: "Bulk Order",
-          desc: "2.4kg chicken dum biryani, 16 tender pieces, 4 eggs, raita &amp; onion slices. Team lunches to house parties.",
+        { id: "office-darbar", name: "Office Darbar Pack", price: 949, serves: "Serves 8–10", veg: false, tag: "Bulk Order",
+          desc: "2kg chicken dum biryani, 12 tender pieces, 4 eggs, raita &amp; onion slices. Double the Rangat Table, for team lunches to house parties.",
           img: "assets/img/office-darbar.jpg" }
       ]
     },
@@ -26,25 +26,22 @@ window.RANGAT_MENU = {
       id: "combos", name: "Direct-Only Combos", kicker: "Only when you order here — limited time",
       note: "Not available on any delivery app.",
       items: [
-        { id: "rangat-199", name: "The Rangat 199", price: 199, serves: "Serves 1", veg: false, tag: "Direct Only",
-          desc: "Solo Rangat (300g, 2 pieces, 1 egg, raita &amp; onion) with a chilled cold drink. Our classic, for one.",
-          img: "assets/img/combo-rangat-199.jpg?v=20261214" },
-        { id: "solo-kebab-combo", name: "Solo Kebab Combo", price: 299, serves: "Serves 1", veg: false, tag: "Direct Only",
+        { id: "solo-kebab-combo", name: "Solo Kebab Combo", price: 269, serves: "Serves 1", veg: false, tag: "Direct Only",
           desc: "Solo Rangat biryani (300g, 2 pieces, 1 egg, raita &amp; onion) + 3 Shahi Seekh Kebabs + a chilled cold drink.",
           img: "assets/img/combo-solo-kebab-combo.jpg?v=20261214" },
-        { id: "egg-curry-meal", name: "Mughlai Egg Curry Meal", price: 249, serves: "Serves 1", veg: false, tag: "Direct Only",
+        { id: "egg-curry-meal", name: "Mughlai Egg Curry Meal", price: 239, serves: "Serves 1", veg: false, tag: "Direct Only",
           desc: "Mughlai Egg Curry (2 eggs) with 4 butter tawa rotis and onion-lemon salad. A complete meal for one.",
           img: "assets/img/combo-egg-curry-meal.jpg?v=20261214" },
-        { id: "shahi-curry-meal", name: "Shahi Curry Meal", price: 269, serves: "Serves 1", veg: false, tag: "Direct Only",
+        { id: "shahi-curry-meal", name: "Shahi Curry Meal", price: 249, serves: "Serves 1", veg: false, tag: "Direct Only",
           desc: "Shahi Chicken Curry (2 pieces) with 4 butter tawa rotis and a gulab jamun to finish.",
           img: "assets/img/combo-shahi-curry-meal.jpg?v=20261214" },
-        { id: "late-night-fix", name: "Late-Night Fix", price: 159, serves: "Serves 1", veg: false, tag: "Late Night",
+        { id: "late-night-fix", name: "Late-Night Fix", price: 149, serves: "Serves 1", veg: false, tag: "Late Night",
           desc: "Egg Bhurji Maggi with a chilled cold drink. Available 10–11 PM.",
           img: "assets/img/combo-late-night-fix.jpg?v=20261214" },
-        { id: "nawab-duo", name: "Nawab Duo", price: 449, serves: "Serves 2", veg: false, tag: "For Two",
+        { id: "nawab-duo", name: "Nawab Duo", price: 409, serves: "Serves 2", veg: false, tag: "For Two",
           desc: "Nawab’s Feast (500g, 4 pieces) with 3 Shahi Seekh Kebabs and 2 cold drinks. Dinner for two.",
           img: "assets/img/combo-nawab-duo.jpg?v=20261214" },
-        { id: "sunday-dawat", name: "Sunday Dawat", price: 849, serves: "Serves 4–5", veg: false, tag: "Family Feast",
+        { id: "sunday-dawat", name: "Sunday Dawat", price: 749, serves: "Serves 4–5", veg: false, tag: "Family Feast",
           desc: "The Rangat Table (1kg, 6 pieces) with 6 Shahi Seekh Kebabs and 4 gulab jamuns. Weekends only.",
           img: "assets/img/combo-sunday-dawat.jpg?v=20261214b" },
         { id: "dastarkhwan", name: "The Dastarkhwan", price: 749, serves: "Serves 4", veg: false, tag: "Family of 4",
@@ -55,13 +52,13 @@ window.RANGAT_MENU = {
     {
       id: "curry", name: "From the Curry Pot", kicker: "Slow-cooked with whole spices",
       items: [
-        { id: "curry-solo", name: "Shahi Chicken Curry — Solo", price: 199, serves: "Serves 1", veg: false,
+        { id: "curry-solo", name: "Shahi Chicken Curry — Solo", price: 179, serves: "Serves 1", veg: false,
           desc: "2 pieces in rich onion-tomato gravy, slow-cooked with whole spices.",
           img: "assets/img/chicken-curry.jpg" },
-        { id: "curry-half", name: "Shahi Chicken Curry — Half", price: 379, serves: "Serves 1–2", veg: false,
+        { id: "curry-half", name: "Shahi Chicken Curry — Half", price: 329, serves: "Serves 1–2", veg: false,
           desc: "4 pieces, in rich onion-tomato gravy, slow-cooked with whole spices.",
           img: "assets/img/chicken-curry.jpg" },
-        { id: "curry-full", name: "Shahi Chicken Curry — Full", price: 699, serves: "Serves 3–4", veg: false,
+        { id: "curry-full", name: "Shahi Chicken Curry — Full", price: 629, serves: "Serves 3–4", veg: false,
           desc: "8 pieces, family-size pot in rich onion-tomato gravy, slow-cooked with whole spices.",
           img: "assets/img/chicken-curry.jpg" }
       ]
@@ -69,22 +66,22 @@ window.RANGAT_MENU = {
     {
       id: "egg", name: "Egg Specials", kicker: "Because even eggs deserve royal treatment",
       items: [
-        { id: "egg-biryani", name: "Rangat Egg Biryani", price: 169, serves: "Serves 1", veg: false, tag: "Must Try",
+        { id: "egg-biryani", name: "Rangat Egg Biryani", price: 129, serves: "Serves 1", veg: false, tag: "Must Try",
           desc: "2 whole eggs, slow-cooked in saffron dum rice because even eggs deserve royal treatment.",
           img: "assets/img/egg-biryani.jpg" },
-        { id: "egg-curry", name: "Mughlai Egg Curry", price: 199, serves: "Serves 1", veg: false, tag: "Chef Special",
+        { id: "egg-curry", name: "Mughlai Egg Curry", price: 169, serves: "Serves 1", veg: false, tag: "Chef Special",
           desc: "2 boiled eggs in rich, slow-cooked onion-tomato masala with slices of capsicum.",
           img: "assets/img/egg-curry.jpg" },
-        { id: "bread-omelette", name: "Rangat Bread Omelette", price: 79, serves: "Serves 1", veg: false, tag: "Must Try",
+        { id: "bread-omelette", name: "Rangat Bread Omelette", price: 69, serves: "Serves 1", veg: false, tag: "Must Try",
           desc: "2 eggs, masala bread omelette loaded with onions, chillies, tomatoes, capsicum &amp; fresh coriander.",
           img: "assets/img/bread-omelette.jpg" },
-        { id: "cheese-bread-omelette", name: "Rangat Cheese Bread Omelette", price: 99, serves: "Serves 1", veg: false,
+        { id: "cheese-bread-omelette", name: "Rangat Cheese Bread Omelette", price: 89, serves: "Serves 1", veg: false,
           desc: "2 eggs, masala bread omelette with melted cheese, onions, chillies, tomatoes, capsicum &amp; fresh coriander.",
           img: "assets/img/cheese-bread-omelette.jpg" },
-        { id: "masala-omelette", name: "Rangat Masala Omelette", price: 99, serves: "Serves 1", veg: false,
+        { id: "masala-omelette", name: "Rangat Masala Omelette", price: 89, serves: "Serves 1", veg: false,
           desc: "A hearty 3 eggs omelette with finely chopped onion, tomato, green chillies, capsicum and fresh coriander.",
           img: "assets/img/masala-omelette.jpg" },
-        { id: "egg-bhurji", name: "Nawabi Egg Bhurji", price: 149, serves: "Serves 1", veg: false, tag: "Must Try",
+        { id: "egg-bhurji", name: "Nawabi Egg Bhurji", price: 129, serves: "Serves 1", veg: false, tag: "Must Try",
           desc: "3 eggs, desi spiced scrambled eggs with onions, tomatoes, capsicum &amp; green chillies.",
           img: "assets/img/egg-bhurji.jpg" }
       ]
@@ -92,7 +89,7 @@ window.RANGAT_MENU = {
     {
       id: "starters", name: "Starters", kicker: "Char-finished on iron tawa",
       items: [
-        { id: "seekh-kebab", name: "Shahi Seekh Kebab", price: 249, serves: "Serves 1–2", veg: false,
+        { id: "seekh-kebab", name: "Shahi Seekh Kebab", price: 219, serves: "Serves 1–2", veg: false,
           desc: "6 seekh kebabs, char-finished on iron tawa. Served with mint chutney.",
           img: "assets/img/seekh-kebab.jpg" }
       ]
@@ -109,10 +106,10 @@ window.RANGAT_MENU = {
         { id: "cheese-burst-maggi", name: "Cheese Burst Maggi", price: 159, serves: "Serves 1–2", veg: true,
           desc: "2 packs Maggi noodles loaded with double cheese, melted butter and a flavorful herb finish.",
           img: "assets/img/cheese-burst-maggi.jpg" },
-        { id: "egg-bhurji-maggi", name: "Egg Bhurji Maggi", price: 149, serves: "Serves 1–2", veg: false, tag: "Must Try",
+        { id: "egg-bhurji-maggi", name: "Egg Bhurji Maggi", price: 139, serves: "Serves 1–2", veg: false, tag: "Must Try",
           desc: "2 packs of Maggi noodles tossed with spicy homemade egg bhurji made from 2 fresh eggs, onion, tomato and flavorful Indian spices.",
           img: "assets/img/egg-bhurji-maggi.jpg" },
-        { id: "chicken-tikka-maggi", name: "Chicken Tikka Maggi", price: 169, serves: "Serves 1–2", veg: false,
+        { id: "chicken-tikka-maggi", name: "Chicken Tikka Maggi", price: 179, serves: "Serves 1–2", veg: false,
           desc: "2 packs Maggi tossed with pieces of our own Rangat chicken tikka, butter and the house masala.",
           img: "assets/img/chicken-tikka-maggi.jpg" }
       ]

@@ -176,7 +176,7 @@
     el("sub").textContent = money(sub);
     el("grand").textContent = money(sub);
     el("minNote").textContent = sub >= 199
-      ? "Your order qualifies for the 25% first-order discount, applied at checkout."
+      ? "Your order qualifies for the 25% first-order discount (up to ₹75, combos excluded), applied at checkout."
       : "Add " + money(199 - sub) + " more to unlock 25% off your first order.";
   }
 
