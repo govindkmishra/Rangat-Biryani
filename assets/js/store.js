@@ -226,7 +226,7 @@
       var isFirst = acc && !acc.firstOfferUsed && acc.orders.length === 0;
       return [
         { code: "FIRST25", label: "25% off — first order", kind: "pct", value: 25, min: 199, cap: Store.FIRST_CAP, noCombos: true,
-          note: "One-time only, on your first order. No upper limit; combos not included.", available: !!isFirst }
+          note: "One-time only, on your first order. No upper limit. Not on combos: they are already at a reduced price.", available: !!isFirst }
       ];
     },
 

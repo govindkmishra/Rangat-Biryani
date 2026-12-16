@@ -204,7 +204,7 @@
         : "") +
       savingsBox(sub, Math.max(0, sub - d) + deliveryFee()) +
       (first
-        ? '<p class="acct-fine">The 25% is single-use, has no upper limit, and is not counted on combos. After that you simply pay our reduced direct prices.</p>'
+        ? '<p class="acct-fine">The 25% is single-use and has no upper limit. It does not apply to combos, which are already at a reduced price. After that you simply pay our reduced direct prices.</p>'
         : "");
   }
 
