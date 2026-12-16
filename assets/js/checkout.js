@@ -184,7 +184,7 @@
     return "<h3>Your offer</h3>" +
       '<p class="ck-sub">Applied automatically — we pick whichever saves you the most.</p>' +
       '<div class="offer-card' + (first ? " big" : "") + (offer.eligible ? "" : " locked") + '">' +
-        '<div class="oc-pct">' + (offer.kind === "flat" ? "₹250" : offer.pct + "%") + "</div>" +
+        '<div class="oc-pct">' + offer.pct + "%" + "</div>" +
         "<div class=\"oc-i\"><h4>" + esc(offer.label) + "</h4>" +
           "<p>" + esc(offer.note) + "</p>" +
           (offer.blocker ? '<p class="oc-block">' + esc(offer.blocker) + "</p>"
