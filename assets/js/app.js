@@ -366,14 +366,14 @@
   }
 
   /* ---------- kitchen hours (IST) — evenings 6–11 PM, Tuesday closed.
-     Outside hours: advance orders of ₹649+ (The Rangat Table or more) with 2 hrs notice. ---------- */
+     Outside hours: advance orders of ₹499+ (The Rangat Table or more) with 2 hrs notice. ---------- */
   function kitchenOpen() {
     var now = new Date();
     var ist = new Date(now.getTime() + (now.getTimezoneOffset() + 330) * 60000);
     var day = ist.getDay(), h = ist.getHours();
     return { open: day !== 2 && h >= 18 && h < 23, tuesday: day === 2, h: h };
   }
-  window.RangatHours = { now: kitchenOpen, ADVANCE_MIN: 649 };
+  window.RangatHours = { now: kitchenOpen, ADVANCE_MIN: 499 };
   function hours() {
     var k = kitchenOpen();
     var pill = el("status"), label = el("statusText");
