@@ -261,7 +261,7 @@
       "</div>" +
       savingsBox(subtotal(), grand()) +
       hoursNote() +
-      '<p class="acct-fine">We confirm every order on WhatsApp before the degchi goes on. Fresh dum takes about an hour.</p>';
+      '<p class="acct-fine">We confirm every order on WhatsApp before the degchi goes on. Fresh dum takes about two hours.</p>';
   }
   /* Kitchen runs 6–11 PM. Outside that, only advance orders of ₹649+ with 2 hrs notice. */
   function hoursNote() {
