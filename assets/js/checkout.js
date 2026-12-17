@@ -263,7 +263,7 @@
       hoursNote() +
       '<p class="acct-fine">We confirm every order on WhatsApp before the degchi goes on. Fresh dum takes about two hours.</p>';
   }
-  /* Kitchen runs 6–11 PM. Outside that, only advance orders of ₹649+ with 2 hrs notice. */
+  /* Kitchen runs 6–11 PM. Outside that, only advance orders of ₹499+ with 2 hrs notice. */
   function hoursNote() {
     var H = window.RangatHours;
     if (!H) return "";
@@ -273,9 +273,9 @@
     var msg = k.tuesday
       ? "We're closed on Tuesdays. Send your order and we'll confirm it for Wednesday evening (6–11 PM)."
       : big
-        ? "The kitchen is closed right now (open 6–11 PM). Orders of ₹649+ can be cooked outside these hours with 2 hours' notice — mention your preferred time on WhatsApp."
+        ? "The kitchen is closed right now (open 6–11 PM). Orders of ₹499+ can be cooked outside these hours with 2 hours' notice — mention your preferred time on WhatsApp."
         : "The kitchen is open 6–11 PM. Your order will be cooked once we open" + (k.h >= 23 ? " tomorrow evening" : " at 6 PM") +
-          ". Orders of ₹649+ can be prepared earlier with 2 hours' notice.";
+          ". Orders of ₹499+ can be prepared earlier with 2 hours' notice.";
     return '<div class="ck-warn">' + msg + "</div>";
   }
   function payOpt(id, title, sub) {
