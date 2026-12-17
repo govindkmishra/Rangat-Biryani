@@ -27,7 +27,7 @@ Single-page storefront for **Rangat Biryani**, a home kitchen in Uttam Nagar, Ne
 | **Hours** | 6:00 PM – 11:00 PM (advance orders ₹649+ with 2 hrs notice) |
 | **Closed** | Tuesdays |
 | **Free delivery** | Within 1 km |
-| **Prep time** | Fresh dum, approx. 1 hour |
+| **Prep time** | Fresh dum, approx. 2 hours |
 | **Zomato rating** | 4.3 ★ |
 
 ---
