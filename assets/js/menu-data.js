@@ -55,7 +55,7 @@ window.RANGAT_MENU = {
       id: "egg", name: "Egg Specials", kicker: "Because even eggs deserve royal treatment",
       items: [
         { id: "egg-biryani", name: "Rangat Egg Biryani", price: 129, serves: "Serves 1", veg: false, tag: "Must Try",
-          desc: "2 whole eggs, slow-cooked in saffron dum rice because even eggs deserve royal treatment.",
+          desc: "300gm of saffron dum rice with 2 whole eggs, slow-cooked because even eggs deserve royal treatment.",
           img: "assets/img/egg-biryani.jpg" },
         { id: "egg-curry", name: "Mughlai Egg Curry", price: 169, serves: "Serves 1", veg: false, tag: "Chef Special",
           desc: "2 boiled eggs in rich, slow-cooked onion-tomato masala with slices of capsicum.",
