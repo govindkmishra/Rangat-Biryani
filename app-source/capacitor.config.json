@@ -1,0 +1,9 @@
+{
+  "appId": "in.rangatbiryani.app",
+  "appName": "Rangat Biryani",
+  "webDir": "dist/native",
+  "backgroundColor": "#060504",
+  "server": { "androidScheme": "https" },
+  "plugins": { "SplashScreen": { "launchAutoHide": false, "backgroundColor": "#060504", "showSpinner": false } },
+  "android": { "allowMixedContent": false, "webContentsDebuggingEnabled": false }
+}

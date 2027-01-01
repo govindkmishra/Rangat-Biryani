@@ -1,0 +1,10 @@
+node_modules
+dist
+android
+ios
+shots
+store
+.env*
+.git
+test*
+docs

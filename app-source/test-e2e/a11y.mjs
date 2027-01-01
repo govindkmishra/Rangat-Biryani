@@ -1,0 +1,14 @@
+import { chromium } from 'playwright-core'; import { readFileSync } from 'node:fs'; import http from 'node:http';
+const T = { html: 'text/html', js: 'text/javascript', css: 'text/css', webp: 'image/webp', woff2: 'font/woff2' };
+const s = http.createServer((q, r) => { const p = q.url.split('?')[0]; try { const f = p === '/' ? '/index.html' : p; const b = readFileSync('dist/demo' + f); r.writeHead(200, { 'content-type': T[f.split('.').pop()] || 'application/octet-stream' }); r.end(b); } catch { r.writeHead(404); r.end(); } }).listen(8201);
+const b = await chromium.launch({ executablePath: process.env.CHROME, args: ['--no-sandbox'] }), axe = readFileSync('node_modules/axe-core/axe.min.js', 'utf8'); let bad = 0;
+const p = await b.newPage({ viewport: { width: 1500, height: 900 }, reducedMotion: 'reduce' }); p.on('pageerror', (e) => { bad++; console.log('ERR', e.message); }); await p.goto('http://localhost:8201/'); await p.addScriptTag({ content: axe });
+const chk = async (n) => { await p.waitForTimeout(350); const r = await p.evaluate(() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] })); for (const v of r.violations) { bad++; console.log(n, '|', v.id, '|', v.nodes.length, '|', v.nodes.slice(0, 3).map((x) => x.target.join(' ') + ' ' + (x.any[0]?.message || '').slice(0, 110)).join('\n      ')); } };
+const A = p.locator('.app'), K = p.locator('.adm'); await chk('menu');
+await A.getByRole('button', { name: "Add Nawab's Feast" }).click(); await chk('dish'); await A.locator('.sheet-foot .btn').click(); await A.locator('.cartbar').click(); await chk('cart'); await A.locator('.sheet-foot .btn').click(); await A.locator('.sheet-foot .btn').click(); await chk('checkout errors');
+await A.getByLabel('Or choose your area').selectOption('Bindapur'); await A.getByLabel(/^Flat or house/).fill('B 12 street'); await A.getByLabel('Name').fill('Asha'); await A.getByLabel('Mobile number').fill('9811122334'); await A.locator('.sheet-foot .btn').click(); await A.getByText('We have your order').waitFor(); await chk('order'); await p.screenshot({ path: 'shots/demo.png' });
+await K.getByRole('button', { name: 'Accept', exact: true }).click(); await chk('accept'); await K.locator('.sheet-foot .btn').click();
+for (const t of ['Menu', 'Reports', 'Customers', 'Settings']) { await K.getByRole('navigation').getByText(t).click(); await chk('kitchen ' + t); }
+await K.getByRole('navigation').getByText('Menu').click(); await K.locator('.mname').first().click(); await chk('edit dish'); await K.getByRole('button', { name: 'Close' }).click(); await A.getByRole('button', { name: 'Close' }).click();
+for (const t of ['Offers', 'Orders', 'You']) { await A.getByRole('navigation', { name: 'Main' }).getByText(t).click(); await chk(t); }
+await b.close(); s.close(); console.log(bad ? bad + ' problems' : 'ACCESSIBILITY OK');

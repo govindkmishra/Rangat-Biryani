@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Rangat Kitchen</string>
+  <string name="title_activity_main">Rangat Kitchen</string>
+  <color name="splash">#D4941A</color>
+  <color name="kitchen_gold">#D4941A</color>
+</resources>
