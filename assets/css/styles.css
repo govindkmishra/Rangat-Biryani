@@ -276,7 +276,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opac
 .chan.wa{background:#25D366;color:#07301A}
 .chan.wa:hover{color:#07301A}
 .chan.zo{background:#CB202D}
-.chan.sw{background:#FC8019}
 .chan.ow{background:#FF4284;color:#fff}
 .chan.ow img{height:18px;width:auto;display:block}
 .chan.ph{background:var(--ink-3);border:1px solid var(--line-2);color:var(--cream)}
