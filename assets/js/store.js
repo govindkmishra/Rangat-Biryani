@@ -216,7 +216,7 @@
     },
 
     /* ---------- offers ---------- */
-    /* From 17 Dec 2026 direct prices are already reduced, so there is no
+    /* From 17 Dec 2026 prices are already reduced, so there is no
        standing repeat discount. 25% is once per account on the first order,
        with no upper limit (cap removed 16 Dec 2026), not counted on combos. The Rs 250 bulk offer was
        dropped on 16 Dec 2026. */
@@ -292,18 +292,10 @@
       });
     },
 
-    /* ---------- savings vs the aggregator apps ----------
-       Delivery apps list restaurant menus above the counter price to absorb
-       their commission, then add platform and handling fees on top. These are
-       the kitchen's own working estimates, not published figures — they are
-       labelled as estimates everywhere they appear. */
-    APP_MARKUP: 0.20,
-    APP_FEES: 15,
-    appEquivalent: function (subtotal) {
-      return Math.round(subtotal * (1 + Store.APP_MARKUP)) + Store.APP_FEES;
-    },
-    savingsVsApps: function (subtotal, payable) {
-      return Math.max(0, Store.appEquivalent(subtotal) - payable);
+    /* The area picked at the top of the page, so checkout starts with it. */
+    area: function (name) {
+      if (name === undefined) return read("rangat_area_v1", "");
+      try { localStorage.setItem("rangat_area_v1", JSON.stringify(name)); } catch (e) {}
     },
 
     /* ---------- distance + delivery ---------- */

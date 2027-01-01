@@ -9,7 +9,7 @@ Single-page storefront for **Rangat Biryani**, a home kitchen in Uttam Nagar, Ne
 ## What's in it
 
 - **Hero carousel** — brand slide plus clickable banners (The Dastarkhwan, Nawab Duo, 25% off the first order, free 1 km delivery)
-- **Why-order-direct section** — side-by-side app vs direct bill showing the real saving
+- **Delivery bar and offers** — pick an area to see the delivery fee before ordering
 - **Full menu** in eight filterable sections, rendered from a single data file
 - **Cart** with quantity steppers, persisted in `localStorage`
 - **WhatsApp checkout** — builds a pre-filled order message and opens a chat
@@ -231,7 +231,7 @@ Add a file named `CNAME` at the repository root containing just your domain (e.g
 
 ## Notes
 
-- Zomato, Swiggy and Ownly buttons currently point at `#`. Replace the `href` values in `index.html` (Find Us section and footer) once the listing URLs are live.
+- Zomato and Ownly links are in `index.html` (Find Us section and footer).
 - Every menu item now has real photography in `assets/img/`. The drawn SVG fallback still exists in `app.js` for any future item added without a photo.
 - The cart is stored per-browser in `localStorage` under `rangat_cart_v4`. There is no backend; orders go out over WhatsApp.
 
