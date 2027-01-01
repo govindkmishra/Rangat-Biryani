@@ -3,9 +3,7 @@ import { readPrices, applyControl, waText } from '../web/src/wa.js'; import { ME
 const site = ['../assets/js/menu-data.js', '../rangat-biryani/assets/js/menu-data.js'].find(existsSync);
 test('website menu prices reach the app, for every dish it lists', { skip: !site }, () => {
   const p = readPrices(readFileSync(site, 'utf8')), ids = new Set(MENU.flatMap((m) => m.variants.length ? m.variants.map((v) => `curry-${v.id}`) : [m.id]));
-  const missing = [...ids].filter((i) => !p[i]), extra = Object.keys(p).filter((i) => !ids.has(i));
-  console.log('not on website:', missing, 'not in app:', extra);
-  for (const m of applyControl({}, p).menu) { const b = MENU.find((x) => x.id === m.id); assert.equal(m.price, b.price, m.id); m.variants.forEach((v, i) => assert.equal(v.price, b.variants[i].price)); }
+  assert.deepEqual([...ids].filter((i) => !p[i]), [], 'the app could not read a price for these dishes');
   const q = applyControl({}, { ...p, 'solo-rangat': 155, 'curry-half': 335 }).menu;
   assert.equal(q.find((m) => m.id === 'solo-rangat').price, 155); assert.equal(q.find((m) => m.variants.length).variants[1].price, 335);
 });

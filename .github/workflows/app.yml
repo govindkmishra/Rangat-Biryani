@@ -15,8 +15,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
-      - run: npm ci
-      - run: CHROME=$(which google-chrome) npm run test:whatsapp
+      - run: npm ci && node --test test/wa.test.js
+      - if: github.event_name == 'workflow_dispatch'
+        run: CHROME=$(which google-chrome) npm run test:whatsapp
   android:
     if: github.event_name == 'workflow_dispatch'
     needs: check

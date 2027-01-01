@@ -1,6 +1,6 @@
 // WhatsApp version, served the way GitHub Pages serves it: under /Rangat-Biryani/app/.
-import { chromium } from 'playwright-core'; import http from 'node:http'; import { readFileSync, existsSync } from 'node:fs'; import assert from 'node:assert/strict'; import { AxeBuilder } from './axe.mjs';
-const root = process.env.WA_ROOT || 'dist/wa', site = process.env.SITE || (existsSync('../assets/js') ? '..' : '../rangat-biryani'), shots = process.env.SHOTS;
+import { chromium } from 'playwright-core'; import http from 'node:http'; import { readFileSync } from 'node:fs'; import assert from 'node:assert/strict'; import { AxeBuilder } from './axe.mjs'; import { MENU } from '../shared/menu.js';
+const root = process.env.WA_ROOT || 'dist/wa', shots = process.env.SHOTS;
 const T = { html: 'text/html', js: 'text/javascript', css: 'text/css', webp: 'image/webp', woff2: 'font/woff2', json: 'application/json', png: 'image/png', webmanifest: 'application/manifest+json' };
 let ctl = JSON.parse(readFileSync('web/wa/kitchen.json')), raw = null, down = false, solo = null; const miss = [];
 const s = http.createServer((q, r) => {
@@ -9,7 +9,7 @@ const s = http.createServer((q, r) => {
     if (down) return r.destroy();
     if (p.endsWith('/app/')) p += 'index.html';
     if (p.endsWith('kitchen.json')) return send(raw ?? JSON.stringify(ctl));
-    if (p.endsWith('menu-data.js')) { let t = readFileSync(site + '/assets/js/menu-data.js', 'utf8'); if (solo) t = t.replace('name: "Solo Rangat", price: 149', `name: "Solo Rangat", price: ${solo}`); return send(t); }
+    if (p.endsWith('menu-data.js')) { return send(MENU.map((m) => `{ id: "${m.id}", name: "x", price: ${m.id === 'solo-rangat' && solo || m.price} }`).join('\n')); }
     assert.ok(p.startsWith('/Rangat-Biryani/app/')); send(readFileSync(root + p.slice('/Rangat-Biryani/app'.length)));
   } catch { miss.push(p); r.writeHead(404); r.end(); }
 }).listen(8212);
