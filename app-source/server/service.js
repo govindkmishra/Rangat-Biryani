@@ -431,7 +431,7 @@ export async function createService({ repo, payments = null, notify = async () =
     const name = R.text(b.name, 60); if (name.length < 2) throw bad('Please enter a name for the dish.');
     if (!sections.some((s) => s.id === b.section)) throw bad('Please choose a menu section.');
     if (!['veg', 'egg', 'nonveg'].includes(b.diet)) throw bad('Please choose veg, egg or non-veg.');
-    const variants = (b.variants || []).slice(0, 8).map((v, i) => ({ id: R.text(v.id, 20) || `v${i}-${secret().slice(0, 4)}`, name: R.text(v.name, 30), detail: R.text(v.detail, 40), serves: R.text(v.serves, 10), price: whole(v.price, 1, 100000, `price of ${v.name || 'size'}`) }));
+    const variants = (b.variants || []).slice(0, 8).map((v, i) => ({ id: R.text(v.id, 20) || `v${i}-${secret().slice(0, 4)}`, name: R.text(v.name, 30), detail: R.text(v.detail, 40), serves: R.text(v.serves, 10), ...(/^\/img\/[\w-]+\.webp$/.test(v.img) ? { img: v.img } : {}), price: whole(v.price, 1, 100000, `price of ${v.name || 'size'}`) }));
     if (variants.some((v) => !v.name)) throw bad('Each size needs a name.');
     let img = typeof b.img === 'string' ? b.img : '';
     const up = img.startsWith('data:') && b.imgNew;

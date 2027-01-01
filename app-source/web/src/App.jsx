@@ -133,6 +133,7 @@ function Menu({ shop, menu, status, me, cart, go, tab, add, setQty, img, reorder
     {activeOrder && <button class="strip live" onClick={() => go('order', { id: activeOrder.id })}><Icon n="flame" /><span><b>{label(activeOrder)}</b><small>Order {activeOrder.no}</small></span><Icon n="right" s={18} /></button>}
     {!activeOrder && last && !term && <button class="strip" onClick={() => reorder(last)}><Icon n="repeat" /><span><b>Order it again</b><small>{last.lines.map((l) => `${l.qty} ${l.name}`).join(', ')}</small></span><Icon n="right" s={18} /></button>}
     {me.first && first && !activeOrder && <button class="strip" onClick={() => tab('offers')}><Icon n="tag" /><span><b>{first.title}</b><small>{first.code}. On orders of {money(first.min)} or more{first.excludeCombos ? ', not on combos' : ''}.</small></span><Icon n="right" s={18} /></button>}
+    <Rangat img={img} />
     <div class="finder">
       <div class="searchrow"><label class="search"><Icon n="search" s={19} /><input type="search" placeholder="Search the menu" aria-label="Search the menu" value={q} onInput={(e) => setQ(e.target.value)} /></label>
         <button class={'vegonly' + (veg ? ' on' : '')} aria-pressed={veg} onClick={() => setVeg(!veg)}><Diet d="veg" />Veg</button></div>
@@ -146,6 +147,16 @@ function Menu({ shop, menu, status, me, cart, go, tab, add, setQty, img, reorder
     <footer class="foot"><Crown s={30} /><p>A home kitchen in Uttam Nagar. Fresh dum every evening, never reheated.</p><p><small>FSSAI {shop.settings.business.fssai}</small></p></footer>
     <div style={{ height: count ? '150px' : '84px' }} />
   </div>;
+}
+const PROMISES = [['dum', 'Authentic dum', 'About two hours, sealed and slow.'], ['fresh', 'Never reheated', 'Fresh dum every evening.'], ['ingredients', 'Pure ingredients', 'Real spices and real saffron.'], ['aroma', 'Rich aroma', 'Opened at your table.']];
+function Rangat({ img }) {
+  const [r, setR] = useState(62);
+  return <section class="rangat" aria-label="Our rangat">
+    <div class="rg-top"><div><blockquote>“Agar rangat nahi, toh biryani nahi.”</blockquote><p>Rangat is the amber colour that rice takes on under a slow, sealed dum.</p></div>
+      <div class="rg-pot" style={`--r:${r}%`}><img src={img('/img/hero.webp')} alt="" width="900" height="900" /><img class="pale" src={img('/img/hero.webp')} alt="" width="900" height="900" /><i /></div></div>
+    <label><span>Drag to bring the rangat in</span><input type="range" min="0" max="100" value={r} aria-valuetext={`${r}% rangat`} onInput={(e) => setR(Number(e.target.value))} /></label>
+    <ul class="promises" tabIndex={0} aria-label="Our promises">{PROMISES.map(([k, t, d]) => <li key={k}><img src={img(`/img/promise-${k}.webp`)} alt="" loading="lazy" decoding="async" /><div><b>{t}</b><small>{d}</small></div></li>)}</ul>
+  </section>;
 }
 const fast = (it) => !it.variants.length && !it.choices.length && !it.addons.length && !it.leaveOut.length;
 function DishCard({ it, cart, go, add, setQty, img, big }) {
@@ -170,7 +181,7 @@ function Dish({ it, byId, add, back, say, img }) {
   const unit = (it.variants.find((v) => v.id === variant)?.price ?? it.price) + line.addons.reduce((s, a) => s + byId.get(a.id).price * a.qty, 0);
   const ok = () => { const miss = it.choices.find((c) => !choices[c.id]); if (miss) return setErr(`Please choose: ${miss.name.toLowerCase()}`); add(line); back(); };
   return <Sheet title={it.name} onClose={back} cls="dishsheet" foot={it.available ? <><Stepper q={qty} small label={it.name} onMinus={() => setQty(Math.max(1, qty - 1))} onPlus={() => setQty(Math.min(50, qty + 1))} /><button class="btn wide" onClick={ok}>Add, {money(unit * qty)}</button></> : <p class="sold">Sold out for now</p>}>
-    {it.img && <img class="dishpic" src={img(it.img)} alt={it.name} width="780" height="560" />}
+    {it.img && <img class="dishpic" src={img(it.variants.find((v) => v.id === variant)?.img || it.img)} alt={it.name} width="780" height="560" />}
     <p class="lead"><Diet d={it.diet} /> {it.desc}{it.serves && !it.variants.length && ` Serves ${it.serves}.`}</p>
     {it.variants.length > 0 && <fieldset><legend>Size</legend>{it.variants.map((v) => <label class="opt" key={v.id}><input type="radio" name="v" checked={variant === v.id} onChange={() => setV(v.id)} /><span><b>{v.name}</b><small>{v.detail}{v.serves && `, serves ${v.serves}`}</small></span><em>{money(v.price)}</em></label>)}</fieldset>}
     {it.choices.map((c) => <fieldset key={c.id}><legend>{c.name}</legend><div class="pills">{c.options.map((o) => <label key={o}><input type="radio" name={c.id} checked={choices[c.id] === o} onChange={() => { setC({ ...choices, [c.id]: o }); setErr(''); }} /><span>{o}</span></label>)}</div></fieldset>)}
