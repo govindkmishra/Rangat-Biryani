@@ -19,7 +19,8 @@
   /* ---------- state ---------- */
   var cart = {};
   try { cart = JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { cart = {}; }
-  var activeTab = "all";
+  var find = { q: "", veg: false, best: false };
+  var curSize = {};
 
   var byId = {};
   MENU.sections.forEach(function (s) { s.items.forEach(function (i) { byId[i.id] = i; }); });
@@ -47,48 +48,72 @@
     return "must";
   }
 
-  function cardHTML(item, compact) {
+  function buyHTML(item) {
+    return '<div class="buy"><button class="add" data-add="' + item.id + '" aria-label="Add ' + item.name.replace(/"/g, "") + '">Add</button>' +
+      '<div class="step"><button data-dec="' + item.id + '" aria-label="Remove one">−</button>' +
+      '<span class="n">' + (cart[item.id] ? cart[item.id].qty : 0) + "</span>" +
+      '<button data-inc="' + item.id + '" aria-label="Add one">+</button></div></div>';
+  }
+  function dishHTML(item, kind, sizes, title) {
     var q = cart[item.id] ? cart[item.id].qty : 0;
     return (
-      '<article class="card' + (compact ? " mini" : "") + '" data-id="' + item.id + '" data-q="' + q + '">' +
-        pictureHTML(item) +
-        (item.tag ? '<div class="flags"><span class="flag ' + flagClass(item.tag) + '">' + item.tag + "</span></div>" : "") +
-        '<div class="body">' +
-          "<h3><span class=\"mark" + (item.veg ? " veg" : "") + "\" title=\"" + (item.veg ? "Vegetarian" : "Non-vegetarian") + "\"></span>" + item.name + "</h3>" +
+      '<article class="dish ' + (kind || "") + '" data-id="' + item.id + '" data-q="' + q + '">' +
+        '<div class="dish-pic">' + pictureHTML(item) +
+          (item.tag ? '<span class="flag ' + flagClass(item.tag) + '">' + item.tag + "</span>" : "") + "</div>" +
+        '<div class="dish-body">' +
+          '<h3><span class="mark' + (item.veg ? " veg" : "") + '" title="' + (item.veg ? "Vegetarian" : "Non-vegetarian") + '"></span>' + (title || item.name) + "</h3>" +
           (item.desc ? '<p class="desc">' + item.desc + "</p>" : "") +
-          (item.note ? '<p class="desc">' + item.note + "</p>" : "") +
-          '<div class="foot">' +
-            '<div class="price"><div class="amt"><em>₹</em>' + item.price + "</div>" +
-              (item.serves ? '<div class="serves">' + item.serves + "</div>" : "") +
-            "</div>" +
-            '<button class="add" data-add="' + item.id + '">Add +</button>' +
-            '<div class="step"><button data-dec="' + item.id + '" aria-label="Remove one">−</button>' +
-              '<span class="n">' + q + "</span>" +
-              '<button data-inc="' + item.id + '" aria-label="Add one">+</button></div>' +
-          "</div>" +
+          (sizes || "") +
+          '<div class="dish-foot"><div class="cost"><b>' + money(item.price) + "</b>" + (item.serves ? "<span>" + item.serves + "</span>" : "") + "</div>" +
+            buyHTML(item) + "</div>" +
         "</div>" +
       "</article>"
     );
   }
+  /* One dish sold in sizes: one tile, and the photo follows the size. */
+  function sizedHTML(s) {
+    var it = s.items.filter(function (i) { return i.id === curSize[s.id]; })[0] || s.items[1] || s.items[0];
+    return dishHTML(it, "wide", '<div class="sizes" role="group" aria-label="Size">' + s.items.map(function (i) {
+      return '<button data-size="' + i.id + '" data-sec="' + s.id + '" aria-pressed="' + (i.id === it.id) + '"><b>' + i.size + "</b><span>" + i.pieces + "</span><span>" + money(i.price) + "</span></button>";
+    }).join("") + "</div>", s.sizesOf);
+  }
 
+  var browsable = MENU.sections.filter(function (s) { return s.id !== "addons"; }); /* add-ons are offered in the cart */
+  function fits(i, s) {
+    var q = find.q.toLowerCase();
+    return (!find.veg || i.veg) && (!find.best || /popular|must|chef/i.test(i.tag || "")) &&
+      (!q || (i.name + " " + s.name + " " + (i.desc || "")).toLowerCase().indexOf(q) > -1);
+  }
   function renderMenu() {
-    var grid = el("grid");
-    /* Add-ons are an upsell, not a browse category — they only surface at checkout. */
-    var browsable = MENU.sections.filter(function (s) { return s.id !== "addons"; });
-    var sections = activeTab === "all" ? browsable : browsable.filter(function (s) { return s.id === activeTab; });
-    grid.innerHTML = sections.map(function (s) {
-      var head =
-        '<div class="rule"><span class="txt">' + s.name + "</span>" +
-        '<span class="l"></span><span class="sub">' + s.kicker + "</span></div>";
-      return head + s.items.map(function (i) { return cardHTML(i, !!s.compact); }).join("");
+    var grid = el("grid"), plain = !find.q && !find.veg && !find.best;
+    var html = browsable.map(function (s) {
+      var items = s.items.filter(function (i) { return fits(i, s); });
+      if (!items.length) return "";
+      var body;
+      if (s.sizesOf) body = sizedHTML(s);
+      else {
+        if (plain) items = items.slice().sort(function (a, b) { return (b.feature ? 1 : 0) - (a.feature ? 1 : 0); });
+        body = items.map(function (i) { return dishHTML(i, s.compact ? "small" : plain && (i.feature || items.length === 1) ? (items.length === 1 ? "wide" : "feature") : ""); }).join("");
+      }
+      return '<section class="aisle' + (s.compact ? " compact" : "") + '" id="m-' + s.id + '" data-cat="' + s.id + '"><header><h2>' + s.name + "</h2><p>" + s.kicker + '</p></header><div class="tiles">' + body + "</div></section>";
     }).join("");
+    grid.innerHTML = html || '<div class="nothing"><h2>No dish matches</h2><p>Try another word, or show the whole menu.</p><button class="btn btn-gold" id="clearFind">Show the whole menu</button></div>';
+    var c = el("clearFind");
+    if (c) c.addEventListener("click", function () { find = { q: "", veg: false, best: false }; el("dishSearch").value = ""; el("onlyVeg").setAttribute("aria-pressed", "false"); el("onlyBest").setAttribute("aria-pressed", "false"); renderMenu(); });
     bind(grid);
-    syncCart();
+    grid.querySelectorAll("[data-size]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-size");
+        curSize[b.getAttribute("data-sec")] = id; renderMenu();
+        var again = document.querySelector('[data-size="' + id + '"]'); if (again) again.focus({ preventScroll: true });
+      });
+    });
+    syncCart(); spy();
   }
 
   function bind(scope) {
     scope.querySelectorAll("[data-add]").forEach(function (b) {
-      b.addEventListener("click", function () { inc(b.getAttribute("data-add")); toast("Added to your darbar"); });
+      b.addEventListener("click", function () { inc(b.getAttribute("data-add")); toast("Added to your cart"); });
     });
     scope.querySelectorAll("[data-inc]").forEach(function (b) {
       b.addEventListener("click", function () { inc(b.getAttribute("data-inc")); });
@@ -132,6 +157,8 @@
     var n = count(), sub = subtotal();
     var fab = el("fab");
     fab.classList.toggle("on", n > 0);
+    el("navCart").classList.toggle("on", n > 0);
+    el("navCartText").textContent = n ? n + (n > 1 ? " items, " : " item, ") + money(sub) : "Cart";
     el("fabCount").textContent = n;
     el("fabTotal").textContent = money(sub);
 
@@ -244,6 +271,7 @@
   /* ---------- drawer + checkout ---------- */
   var drawer = el("drawer"), modal = el("modal");
   el("fab").addEventListener("click", function () { drawer.classList.add("open"); });
+  el("navCart").addEventListener("click", function () { drawer.classList.add("open"); });
   drawer.addEventListener("click", function (e) {
     if (e.target.hasAttribute("data-close")) drawer.classList.remove("open");
   });
@@ -317,6 +345,12 @@
   /* ---------- tabs ---------- */
   var tabsEl = el("tabs"), tPrev = el("tabPrev"), tNext = el("tabNext");
   var tabWrap = tabsEl.parentNode;
+  var SHORT = { degchi: "Biryani", combos: "Combos", curry: "Curry", egg: "Egg specials", starters: "Kebabs", maggi: "Maggi", "rice-roti": "Rice & roti" };
+  tabsEl.innerHTML = browsable.map(function (s) {
+    var pic = s.items.filter(function (i) { return i.feature; })[0] || s.items[s.items.length - 1];
+    return '<button class="tab" data-cat="' + s.id + '"><span class="tab-pic"><img src="' + pic.img + '" alt="" decoding="async" /></span><span class="tab-l">' + (SHORT[s.id] || s.name) + "</span></button>";
+  }).join("");
+  tabsEl.addEventListener("click", function (e) { var t = e.target.closest(".tab"); if (t) toAisle(t.getAttribute("data-cat")); });
   function syncArrows() {
     var over = tabsEl.scrollWidth - tabsEl.clientWidth;
     var scrolls = over > 8;
@@ -337,24 +371,61 @@
     if (!im.complete) im.addEventListener("load", syncArrows, { once: true });
   });
 
-  document.querySelectorAll("#tabs .tab").forEach(function (t) {
-    t.addEventListener("click", function () {
-      document.querySelectorAll("#tabs .tab").forEach(function (x) { x.classList.remove("on"); });
-      t.classList.add("on");
-      activeTab = t.getAttribute("data-cat");
-      renderMenu();
-      var r = t.getBoundingClientRect(), w = tabsEl.getBoundingClientRect();
-      if (r.left < w.left || r.right > w.right) {
-        tabsEl.scrollBy({ left: r.left - w.left - 20, behavior: "smooth" });
-      }
+  /* what stays under the header: the whole bar on wide screens, only the categories on small ones */
+  function stuck() { return getComputedStyle(el("menubar")).display === "contents" ? tabWrap : el("menubar"); }
+  function navHeight() { document.documentElement.style.setProperty("--navh", el("nav").offsetHeight - 1 + "px"); }
+  navHeight(); window.addEventListener("resize", navHeight); window.addEventListener("load", navHeight);
+  function toAisle(id) {
+    if (find.q || find.veg || find.best) { find = { q: "", veg: false, best: false }; el("dishSearch").value = ""; el("onlyVeg").setAttribute("aria-pressed", "false"); el("onlyBest").setAttribute("aria-pressed", "false"); renderMenu(); }
+    var a = el("m-" + id);
+    if (a) window.scrollTo({ top: a.getBoundingClientRect().top + window.scrollY - el("nav").offsetHeight - stuck().offsetHeight + 8, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+  document.querySelectorAll("[data-open-cat]").forEach(function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); toAisle(a.getAttribute("data-open-cat")); });
+  });
+  /* the category under the eye is lit as you scroll */
+  function spy() {
+    var line = stuck().getBoundingClientRect().bottom + 60, on = null;
+    document.querySelectorAll(".aisle").forEach(function (a) { if (a.getBoundingClientRect().top < line) on = a.getAttribute("data-cat"); });
+    var first = document.querySelector(".aisle"); if (!on && first) on = first.getAttribute("data-cat");
+    tabsEl.querySelectorAll(".tab").forEach(function (t) {
+      var is = t.getAttribute("data-cat") === on;
+      if (is && !t.classList.contains("on")) { var r = t.getBoundingClientRect(), w = tabsEl.getBoundingClientRect(); if (r.left < w.left || r.right > w.right) tabsEl.scrollLeft += r.left - w.left - 20; }
+      t.classList.toggle("on", is); if (is) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current");
     });
+  }
+  var spyWait; window.addEventListener("scroll", function () { if (!spyWait) spyWait = requestAnimationFrame(function () { spyWait = 0; spy(); }); }, { passive: true });
+  el("dishSearch").addEventListener("input", function () { find.q = this.value.trim(); renderMenu(); });
+  [["onlyVeg", "veg"], ["onlyBest", "best"]].forEach(function (x) {
+    el(x[0]).addEventListener("click", function () { find[x[1]] = !find[x[1]]; this.setAttribute("aria-pressed", find[x[1]]); renderMenu(); });
   });
 
-  document.querySelectorAll("[data-open-cat]").forEach(function (a) {
-    a.addEventListener("click", function () {
-      var tab = document.querySelector('#tabs .tab[data-cat="' + a.getAttribute("data-open-cat") + '"]');
-      if (tab) tab.click();
+  /* ---------- where we deliver ---------- */
+  (function () {
+    var S = window.RangatStore, pick = el("areaPick"), say = el("areaSay");
+    S.AREAS.forEach(function (a) { var o = document.createElement("option"); o.value = a.name; o.textContent = a.name; pick.appendChild(o); });
+    function tell(km) {
+      var d = S.deliveryFor(km);
+      say.className = d.inRange ? "ok" : "far";
+      say.textContent = !d.inRange ? "That is beyond our 12 km range. Call 98705 43242 and we will see what we can arrange."
+        : d.free ? "Free delivery to you, " + km.toFixed(1) + " km away." : "Delivery to you is " + money(d.fee) + " by " + d.partner + ", " + km.toFixed(1) + " km away.";
+    }
+    pick.addEventListener("change", function () {
+      S.area(pick.value); var a = S.AREAS.filter(function (x) { return x.name === pick.value; })[0];
+      if (a) tell(a.km); else { say.className = ""; say.textContent = "Free within 1 km of Mansaram Park. We deliver up to 12 km."; }
     });
+    var was = S.area(); if (was) { pick.value = was; pick.dispatchEvent(new Event("change")); }
+    el("areaGeo").addEventListener("click", function () {
+      if (!navigator.geolocation) { say.textContent = "Your browser cannot share a location. Please choose your area."; return; }
+      say.className = ""; say.textContent = "Finding you…";
+      navigator.geolocation.getCurrentPosition(function (p) { tell(S.distanceKm(p.coords.latitude, p.coords.longitude)); },
+        function () { say.textContent = "We could not get your location. Please choose your area."; }, { enableHighAccuracy: true, timeout: 12000 });
+    });
+  })();
+
+  /* ---------- the rangat slider ---------- */
+  el("rgRange").addEventListener("input", function () {
+    el("rgPot").style.setProperty("--r", this.value + "%"); this.setAttribute("aria-valuetext", this.value + "% rangat");
   });
 
   /* ---------- toast ---------- */

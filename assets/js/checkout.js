@@ -166,7 +166,7 @@
         '<label class="fl"><span>Label</span><input id="ckLabel" type="text" placeholder="Home, Office…" /></label>' +
         '<label class="fl"><span>Flat / house / street</span><input id="ckLine" type="text" placeholder="B-42, second floor, Gali No. 3" /></label>' +
         '<label class="fl"><span>Area</span><select id="ckArea">' +
-          S.AREAS.map(function (a) { return '<option value="' + a.km + '">' + esc(a.name) + "</option>"; }).join("") +
+          S.AREAS.map(function (a) { return '<option value="' + a.km + '"' + (a.name === S.area() ? " selected" : "") + ">" + esc(a.name) + "</option>"; }).join("") +
         "</select></label>" +
         '<button class="btn btn-gold" id="ckAddAddr">Use this address</button>' +
       "</div>" +
@@ -202,26 +202,9 @@
                 : "₹" + o.short + " away") + "</span></div>";
           }).join("") + "</div>"
         : "") +
-      savingsBox(sub, Math.max(0, sub - d) + deliveryFee()) +
       (first
-        ? '<p class="acct-fine">The 25% is single-use and has no upper limit. It does not apply to combos, which are already at a reduced price. After that you simply pay our reduced direct prices.</p>'
+        ? '<p class="acct-fine">The 25% is single-use and has no upper limit. It does not apply to combos, which are already at a reduced price.</p>'
         : "");
-  }
-
-  /* Honest framing: these are the kitchen's own estimates of what the same
-     food costs through an aggregator, not published numbers. */
-  function savingsBox(sub, payable) {
-    var appPrice = S.appEquivalent(sub);
-    var saved = S.savingsVsApps(sub, payable);
-    if (saved < 20) return "";
-    return '<div class="savebox">' +
-        '<div class="sb-l"><span class="sb-tag">Ordering direct</span>' +
-          "<b>You save about " + money(saved) + "</b>" +
-          "<span class=\"sb-n\">Same food on a delivery app works out near " + money(appPrice) +
-            " once their menu markup and platform fees are added.</span></div>" +
-        '<div class="sb-r"><span class="sb-x">' + money(appPrice) + "</span>" +
-          "<span class=\"sb-y\">" + money(payable) + "</span></div>" +
-      "</div>";
   }
 
   /* ---- step 2: review ---- */
@@ -259,7 +242,6 @@
         payOpt("cod", "Cash on delivery", "Pay the rider when the food arrives.") +
         payOpt("upi", "UPI on delivery", "Scan and pay at the door.") +
       "</div>" +
-      savingsBox(subtotal(), grand()) +
       hoursNote() +
       '<p class="acct-fine">We confirm every order on WhatsApp before the degchi goes on. Fresh dum takes about two hours.</p>';
   }

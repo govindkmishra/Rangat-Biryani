@@ -1,8 +1,8 @@
-/* Rangat Biryani — menu data. Source: Menu Data tab, Rangat Biryani Kitchen Management sheet (direct prices from 17 Dec 2026) */
+/* Rangat Biryani — menu data. Source: Menu Data tab, Rangat Biryani Kitchen Management sheet (website prices, column R) */
 window.RANGAT_MENU = {
   sections: [
     {
-      id: "degchi", name: "From the Degchi", kicker: "Chicken Dum Biryani",
+      id: "degchi", name: "From the Degchi", kicker: "Chicken dum biryani, fresh every evening",
       note: "Fresh dum every shift. Never reheated.",
       items: [
         { id: "mini-bowl", name: "Rangat Mini Bowl", price: 99, serves: "Serves 1", veg: false, tag: "New",
@@ -11,7 +11,7 @@ window.RANGAT_MENU = {
         { id: "solo-rangat", name: "Solo Rangat", price: 149, serves: "Serves 1", veg: false,
           desc: "300gm chicken dum biryani with 2 tender pieces, 1 boiled egg, raita &amp; onion slices.",
           img: "assets/img/solo-rangat.jpg" },
-        { id: "nawabs-feast", name: "Nawab’s Feast", price: 269, serves: "Serves 2–3", veg: false, tag: "Most Popular",
+        { id: "nawabs-feast", name: "Nawab’s Feast", price: 269, serves: "Serves 2–3", veg: false, tag: "Most Popular", feature: true,
           desc: "500gm chicken dum biryani with 4 tender pieces, 1 boiled egg, raita &amp; onion slices.",
           img: "assets/img/nawab-feast.jpg" },
         { id: "rangat-table", name: "The Rangat Table", price: 499, serves: "Serves 4–5", veg: false, tag: "Family Size",
@@ -23,10 +23,9 @@ window.RANGAT_MENU = {
       ]
     },
     {
-      id: "combos", name: "Direct-Only Combos", kicker: "Only when you order here — about 25% below the items bought separately, so no other offer applies",
-      note: "Not available on any delivery app. About 25% below the same items bought separately, so no other offer applies to combos.",
+      id: "combos", name: "Rangat Combos", kicker: "About 25% below the same dishes bought separately, so no other offer applies",
       items: [
-        { id: "solo-kebab-combo", name: "Solo Kebab Combo", price: 219, serves: "Serves 1", veg: false, tag: "Direct Only",
+        { id: "solo-kebab-combo", name: "Solo Kebab Combo", price: 219, serves: "Serves 1", veg: false, tag: "For One",
           desc: "Solo Rangat biryani (300g, 2 pieces, 1 egg, raita &amp; onion) + 3 Shahi Seekh Kebabs + a chilled cold drink.",
           img: "assets/img/combo-solo-kebab-combo.jpg?v=20261214" },
         { id: "nawab-duo", name: "Nawab Duo", price: 329, serves: "Serves 2", veg: false, tag: "For Two",
@@ -38,17 +37,17 @@ window.RANGAT_MENU = {
       ]
     },
     {
-      id: "curry", name: "From the Curry Pot", kicker: "Slow-cooked with whole spices",
+      id: "curry", name: "From the Curry Pot", sizesOf: "Shahi Chicken Curry", kicker: "Slow-cooked with whole spices",
       items: [
-        { id: "curry-solo", name: "Shahi Chicken Curry — Solo", price: 179, serves: "Serves 1", veg: false,
+        { id: "curry-solo", name: "Shahi Chicken Curry — Solo", price: 179, size: "Solo", pieces: "2 pieces", serves: "Serves 1", veg: false,
           desc: "2 pieces in rich onion-tomato gravy, slow-cooked with whole spices.",
-          img: "assets/img/chicken-curry.jpg" },
-        { id: "curry-half", name: "Shahi Chicken Curry — Half", price: 329, serves: "Serves 1–2", veg: false,
+          img: "assets/img/curry-solo.jpg" },
+        { id: "curry-half", name: "Shahi Chicken Curry — Half", price: 329, size: "Half", pieces: "4 pieces", serves: "Serves 1–2", veg: false,
           desc: "4 pieces, in rich onion-tomato gravy, slow-cooked with whole spices.",
-          img: "assets/img/chicken-curry.jpg" },
-        { id: "curry-full", name: "Shahi Chicken Curry — Full", price: 629, serves: "Serves 3–4", veg: false,
+          img: "assets/img/curry-half.jpg" },
+        { id: "curry-full", name: "Shahi Chicken Curry — Full", price: 629, size: "Full", pieces: "8 pieces", serves: "Serves 3–4", veg: false,
           desc: "8 pieces, family-size pot in rich onion-tomato gravy, slow-cooked with whole spices.",
-          img: "assets/img/chicken-curry.jpg" }
+          img: "assets/img/curry-full.jpg" }
       ]
     },
     {
@@ -91,7 +90,7 @@ window.RANGAT_MENU = {
         { id: "butter-masala-maggi", name: "Butter Masala Maggi", price: 129, serves: "Serves 1–2", veg: true,
           desc: "2 packs of Maggi noodles tossed in a slow cooked tomato, onion, capsicum and carrot masala, finished with a buttery swirl.",
           img: "assets/img/butter-masala-maggi.jpg" },
-        { id: "cheese-burst-maggi", name: "Cheese Burst Maggi", price: 159, serves: "Serves 1–2", veg: true,
+        { id: "cheese-burst-maggi", name: "Cheese Burst Maggi", price: 159, feature: true, serves: "Serves 1–2", veg: true,
           desc: "2 packs Maggi noodles loaded with double cheese, melted butter and a flavorful herb finish.",
           img: "assets/img/cheese-burst-maggi.jpg" },
         { id: "egg-bhurji-maggi", name: "Egg Bhurji Maggi", price: 139, serves: "Serves 1–2", veg: false, tag: "Must Try",

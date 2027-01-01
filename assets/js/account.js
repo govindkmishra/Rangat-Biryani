@@ -112,7 +112,7 @@
           '<div class="acct-quick">' +
             '<div><b>' + acc.orders.length + "</b><span>Orders</span></div>" +
             '<div><b>' + acc.addresses.length + "</b><span>Addresses</span></div>" +
-            '<div><b>' + (acc.firstOfferUsed || acc.orders.length ? "Best price" : "25%") + "</b><span>" + (acc.firstOfferUsed || acc.orders.length ? "Direct prices" : "First-order discount") + "</span></div>" +
+            '<div><b>' + (acc.firstOfferUsed || acc.orders.length ? "Best price" : "25%") + "</b><span>" + (acc.firstOfferUsed || acc.orders.length ? "Every order" : "First-order discount") + "</span></div>" +
           "</div>" +
           '<div class="acct-tabs">' + tabs.map(function (t) {
             return '<button class="atab' + (acctTab === t[0] ? " on" : "") + '" data-atab="' + t[0] + '">' + t[1] + "</button>";
