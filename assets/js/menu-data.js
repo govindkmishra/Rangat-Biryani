@@ -5,7 +5,7 @@ window.RANGAT_MENU = {
       id: "degchi", name: "From the Degchi", kicker: "Chicken Dum Biryani",
       note: "Fresh dum every shift. Never reheated.",
       items: [
-        { id: "mini-bowl", name: "Rangat Mini Bowl", price: 119, serves: "Serves 1", veg: false, tag: "New",
+        { id: "mini-bowl", name: "Rangat Mini Bowl", price: 99, serves: "Serves 1", veg: false, tag: "New",
           desc: "Our real saffron dum biryani, sized for one. 1 tender chicken piece in 200g of amber-gold basmati, served with raita &amp; onion.",
           img: "assets/img/solo-rangat.jpg" },
         { id: "solo-rangat", name: "Solo Rangat", price: 149, serves: "Serves 1", veg: false,
