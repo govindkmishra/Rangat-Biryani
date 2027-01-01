@@ -23,6 +23,8 @@
 
   var byId = {};
   MENU.sections.forEach(function (s) { s.items.forEach(function (i) { byId[i.id] = i; }); });
+  /* A cart saved on an earlier visit keeps its items but always takes today's price. */
+  Object.keys(cart).forEach(function (k) { if (byId[k]) cart[k].price = byId[k].price; });
 
   function save() {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(cart)); } catch (e) {}
