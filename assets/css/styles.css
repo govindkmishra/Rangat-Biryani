@@ -954,3 +954,28 @@ footer{padding:64px 0 30px;background:var(--ink);border-top:1px solid var(--line
   .finder{padding-top:16px}
 }
 .dish .flag.bulk{background:#8A4B0E}
+
+/* original logo in the header, menu headings in gold, a rule between menu sections */
+.nav .wrap{min-height:84px}
+.nav-logo img{width:107px;height:auto}
+.aisle h2{color:var(--saffron)}
+.aisle{padding-top:0}
+.aisle:first-child{padding-top:44px}
+.aisle+.aisle{position:relative;margin-top:68px;padding-top:62px;border-top:1px solid var(--line-2)}
+.aisle+.aisle::before{content:"";position:absolute;top:-7px;left:50%;width:12px;height:12px;margin-left:-6px;background:var(--saffron);transform:rotate(45deg);box-shadow:0 0 0 12px var(--ink)}
+.start{padding-bottom:44px}
+.rangat{padding:68px 0 72px}
+.rangat .wrap{gap:40px 70px}
+.rg-pot{width:min(430px,100%);justify-self:center}
+.promises li{aspect-ratio:4/3.5}
+.menu{padding-top:22px}
+@media(max-width:640px){
+  .nav .wrap{min-height:74px}.nav-logo img{width:92px}
+  .aisle+.aisle{margin-top:46px;padding-top:44px}
+  .tiles>.dish:last-child:not(.feature):not(.wide):not(.small){border-bottom:0;padding-bottom:0}
+  .rangat{padding:52px 0 48px}.rg-copy p{margin:16px 0 24px;font-size:16.5px}
+  .rg-pot{width:min(300px,84%)}
+  .promises{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 4px;scrollbar-width:none}
+  .promises::-webkit-scrollbar{display:none}
+  .promises li{flex:0 0 68%;aspect-ratio:4/3.4;scroll-snap-align:center}
+}
