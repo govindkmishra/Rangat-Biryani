@@ -1,0 +1,14 @@
+node_modules/
+dist/
+shots/
+.env
+*.jks
+*.keystore
+android/keystore.properties
+android/local.properties
+android/.gradle/
+android/**/build/
+android/app/src/main/assets/public/
+ios/App/App/public/
+ios/App/build/
+ios/DerivedData/

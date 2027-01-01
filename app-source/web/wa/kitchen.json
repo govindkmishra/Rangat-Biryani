@@ -1,0 +1,9 @@
+{
+  "taking_orders": true,
+  "message_when_paused": "We have paused orders for now. Please check back soon.",
+  "sold_out": [],
+  "opens": "18:00",
+  "closes": "23:00",
+  "weekly_off": ["Tuesday"],
+  "closed_dates": []
+}

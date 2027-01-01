@@ -1,0 +1,10 @@
+html,body{margin:0;height:100%;background:#1B1711}
+#root{height:100%}
+.demo{height:100dvh;display:flex;flex-direction:column;font-family:var(--sans);color:var(--text);background:#1B1711;box-sizing:border-box}
+.demo *{box-sizing:border-box}
+.demo>header{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap;padding:14px 22px}.demo>header h1{font-size:17px;font-weight:700;margin:0}.demo>header p{margin:0;color:#CDBF9F;font-size:14px;line-height:1.45;flex:1;min-width:260px}
+.demo .sw{display:none}
+.demo .panes{flex:1;min-height:0;display:flex;gap:22px;padding:0 22px 22px}
+.demo .phone{width:390px;flex:none;border-radius:38px;overflow:hidden;border:9px solid #060504;background:#060504;position:relative;transform:translateZ(0);max-height:844px}
+.demo .desk{flex:1;min-width:0;border-radius:18px;overflow:hidden;position:relative;transform:translateZ(0)}
+@media (max-width:980px){.demo>header{padding:10px 14px}.demo>header p{display:none}.demo .sw{display:flex;gap:6px;margin-left:auto}.demo .sw button{font:600 14px var(--sans);min-height:44px;padding:0 14px;border-radius:10px;border:0;background:#2C2418;color:var(--gold-p);cursor:pointer}.demo .sw .on{background:var(--gold);color:#060504}.demo .panes{padding:0;gap:0}.demo .phone,.demo .desk{width:100%;border:0;border-radius:0;max-height:none}.demo .hide{display:none}}

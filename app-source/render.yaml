@@ -1,0 +1,16 @@
+# Render reads this file and sets the service up for you (New > Blueprint).
+services:
+  - type: web
+    name: rangat-biryani
+    runtime: docker
+    plan: starter        # always on. The free plan sleeps, and a sleeping kitchen misses orders.
+    region: singapore    # closest to Delhi
+    healthCheckPath: /healthz
+    envVars:
+      - { key: DATABASE_URL, sync: false }
+      - { key: OWNER_PASSWORD, sync: false }
+      - { key: PUBLIC_URL, sync: false }
+      - { key: RAZORPAY_KEY_ID, sync: false }
+      - { key: RAZORPAY_KEY_SECRET, sync: false }
+      - { key: RAZORPAY_WEBHOOK_SECRET, sync: false }
+      - { key: CLIENT_IP_HEADER, value: cf-connecting-ip }
