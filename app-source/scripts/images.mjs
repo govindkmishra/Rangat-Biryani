@@ -2,7 +2,7 @@
 import sharp from 'sharp'; import { mkdirSync } from 'node:fs';
 const SRC = process.argv[2], OUT = 'web/public/img'; mkdirSync(OUT, { recursive: true });
 const C = { 'bread-omelette': [.12, .24, .72], 'cheese-bread-omelette': [.16, .2, .72], 'classic-maggi': [.19, .1, .62], 'butter-masala-maggi': [.19, .1, .62], 'egg-bhurji-maggi': [.19, .1, .62], 'cheese-burst-maggi': [.19, .1, .62], 'chicken-tikka-maggi': [.19, .1, .62],
-  'chicken-curry': [.13, .07, .84], 'chicken-piece': [.08, .08, .82], 'nawab-feast': [.16, .1, .62], 'office-darbar': [.17, .07, .66], 'rangat-table': [.26, .14, .57], 'solo-rangat': [.2, .15, .58], 'boiled-egg': [.2, .05, .66], 'gulab-jamun': [.2, .18, .6],
+  'chicken-piece': [.08, .08, .82], 'nawab-feast': [.16, .1, .62], 'office-darbar': [.17, .07, .66], 'rangat-table': [.26, .14, .57], 'solo-rangat': [.2, .15, .58], 'boiled-egg': [.2, .05, .66], 'gulab-jamun': [.2, .18, .6],
   'egg-curry': [.2, .05, .72], 'egg-biryani': [.08, .08, .84], 'seekh-kebab': [.06, .22, .78], 'tawa-roti': [.15, .1, .68], 'tawa-roti-butter': [.15, .1, .68], 'tawa-roti-ghee': [.15, .1, .68], raita: [.14, .05, .76], 'onion-salad': [.12, .08, .76], 'cold-drink': [.05, .02, .95],
   'egg-bhurji': [.17, .12, .7], 'basmati-rice': [.16, .12, .74], 'jeera-rice': [.16, .14, .72], 'masala-omelette': [.06, .1, .84], 'combo-solo-kebab-combo': [0, 0, 1], 'combo-nawab-duo': [0, 0, 1], 'combo-dastarkhwan': [0, 0, 1] };
 const NAME = { 'nawab-feast': 'nawabs-feast', 'combo-solo-kebab-combo': 'solo-kebab-combo', 'combo-nawab-duo': 'nawab-duo', 'combo-dastarkhwan': 'dastarkhwan' };

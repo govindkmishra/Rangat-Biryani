@@ -34,11 +34,11 @@ export const MENU = [
   I('combos', 'dastarkhwan', 'The Dastarkhwan', 629, 'nonveg', "Nawab's Feast, Shahi Chicken Curry (4 pieces), 8 butter rotis and 4 gulab jamuns.", { serves: '4', tag: 'Family feast' }),
 
   I('curry', 'shahi-chicken-curry', 'Shahi Chicken Curry', 179, 'nonveg', 'Rich onion-tomato gravy, slow-cooked with whole spices.', {
-    photo: 'chicken-curry', addons: ['butter-roti', 'tawa-roti', 'basmati-rice', 'onion-salad'],
+    photo: 'curry-half', addons: ['butter-roti', 'tawa-roti', 'basmati-rice', 'onion-salad'],
     variants: [
-      { id: 'solo', name: 'Solo', detail: '2 pieces', serves: '1', price: 179 },
-      { id: 'half', name: 'Half', detail: '4 pieces', serves: '1-2', price: 329 },
-      { id: 'full', name: 'Full', detail: '8 pieces', serves: '3-4', price: 629 },
+      { id: 'solo', name: 'Solo', img: '/img/curry-solo.webp', detail: '2 pieces', serves: '1', price: 179 },
+      { id: 'half', name: 'Half', img: '/img/curry-half.webp', detail: '4 pieces', serves: '1-2', price: 329 },
+      { id: 'full', name: 'Full', img: '/img/curry-full.webp', detail: '8 pieces', serves: '3-4', price: 629 },
     ] }),
   I('starters', 'seekh-kebab', 'Shahi Seekh Kebab', 219, 'nonveg', '6 seekh kebabs, char-finished on an iron tawa. Served with mint chutney.', { serves: '1-2' }),
 
