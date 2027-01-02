@@ -1,6 +1,6 @@
 {
   "name": "rangat-biryani-app",
-  "version": "1.0.0",
+  "version": "1.3.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -19,7 +19,7 @@
     "build:whatsapp": "node scripts/build.mjs --wa",
     "android:whatsapp": "node scripts/build.mjs --native --wa && cap sync android",
     "test:whatsapp": "node --test test/wa.test.js && node scripts/build.mjs --wa && node test-e2e/wa.mjs",
-    "publish:site": "node scripts/build.mjs --wa && node scripts/to-site.mjs"
+    "publish:site": "node scripts/build.mjs --wa && node scripts/build.mjs --native --wa && node scripts/to-site.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.1",
@@ -31,6 +31,7 @@
     "@capacitor/share": "^9.0.3",
     "@capacitor/splash-screen": "^9.0.3",
     "@capacitor/status-bar": "^9.0.4",
+    "@capgo/capacitor-updater": "^9.1.9",
     "@fastify/cors": "^11.4.3",
     "@fastify/helmet": "^13.2.1",
     "@fastify/rate-limit": "^11.3.1",

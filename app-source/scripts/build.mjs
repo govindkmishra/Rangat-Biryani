@@ -19,7 +19,7 @@ for (const [pkg, fam, ws, subs] of F) for (const w of ws) for (const s of subs) 
 }
 const css = (...f) => fonts + f.map((x) => readFileSync(x, 'utf8')).join('\n');
 const mini = async (s) => (await esbuild.transform(s, { loader: 'css', minify: true })).code;
-const js = (entry, name) => esbuild.build({ entryPoints: { [name]: entry }, bundle: true, minify: true, format: 'esm', target: ['chrome111', 'safari16'], outdir: out, jsx: 'automatic', jsxImportSource: 'preact', splitting: native, define: { __WA__: String(wa), __NATIVE__: String(native), __API_BASE__: JSON.stringify(apiBase) }, legalComments: 'none', external: native ? [] : ['@capacitor/*'] });
+const js = (entry, name) => esbuild.build({ entryPoints: { [name]: entry }, bundle: true, minify: true, format: 'esm', target: ['chrome111', 'safari16'], outdir: out, jsx: 'automatic', jsxImportSource: 'preact', splitting: native, define: { __VERSION__: JSON.stringify(JSON.parse(readFileSync('package.json', 'utf8')).version), __WA__: String(wa), __NATIVE__: String(native), __API_BASE__: JSON.stringify(apiBase) }, legalComments: 'none', external: native ? [] : ['@capacitor/*'] });
 const shell = (title, cssf, jsf, extra = '') => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>${title}</title><meta name="theme-color" content="#060504">${extra}<link rel="stylesheet" href="${cssf}"></head><body><div id="app"></div><script type="module" src="${jsf}"></script></body></html>`;
 const page = 'html,body{margin:0;height:100%;background:#060504;overflow:hidden;overscroll-behavior:none}#app{height:100%}';
 if (demo) {
