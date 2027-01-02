@@ -25,4 +25,14 @@ Change the price in `assets/js/menu-data.js`. The website and the app both read 
 
 ## New dishes, photos, offers, delivery fees or design
 
-These are in `app-source/` and need a new build: in `app-source`, run `npm ci`, then `npm run publish:site`, and build Android with `npm run android:whatsapp`.
+These are in `app-source/`. To release a change:
+
+1. Raise `"version"` in `app-source/package.json`, for example from `1.3.0` to `1.3.1`.
+2. In `app-source`, run `npm ci`, then `npm run publish:site`.
+3. Commit everything and merge it into `main`.
+
+Installed Android apps (version 1.3 and later) download the change quietly and show it the next time the app is opened fresh. Saved orders stay. If an update does not open properly, the app goes back to the last good version by itself. Never edit the files in `app/update/` by hand.
+
+## When a new Android download is needed
+
+Only for changes to the phone part of the app: its icon, its name, a new permission or a new phone feature. Then build with `npm run android:whatsapp`, sign with the same key and replace `app/Rangat-Biryani.apk`.

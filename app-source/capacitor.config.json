@@ -3,7 +3,30 @@
   "appName": "Rangat Biryani",
   "webDir": "dist/native",
   "backgroundColor": "#060504",
-  "server": { "androidScheme": "https" },
-  "plugins": { "SplashScreen": { "launchAutoHide": false, "backgroundColor": "#060504", "showSpinner": false } },
-  "android": { "allowMixedContent": false, "webContentsDebuggingEnabled": false }
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": false,
+      "backgroundColor": "#060504",
+      "showSpinner": false
+    },
+    "CapacitorUpdater": {
+      "autoUpdate": false,
+      "statsUrl": "",
+      "updateUrl": "",
+      "channelUrl": "",
+      "autoSplashscreen": false,
+      "resetWhenUpdate": true,
+      "allowPreview": false,
+      "allowModifyUrl": false,
+      "builtinMinimum": true,
+      "appReadyTimeout": 15000
+    }
+  },
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  }
 }

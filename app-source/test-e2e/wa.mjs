@@ -24,6 +24,7 @@ const url = 'http://localhost:8212/Rangat-Biryani/app/';
 await p.goto(url); await p.getByText('Open till 11 PM').waitFor(); await p.waitForTimeout(600); await shot(1); await axe('menu');
 assert.equal(await p.getByText('Preview. Orders').count(), 0);
 await btn('Add Solo Rangat').click(); await btn(/^Add, ₹149/).click(); await btn('Add Rangat Mini Bowl').click(); await btn(/^Add, ₹99/).click();
+await p.reload(); await btn(/View cart/).waitFor(); // closing the app halfway keeps the cart
 await btn(/View cart/).click(); await btn(/^Continue/).click();
 await btn(/^Continue to WhatsApp/).click(); await p.getByText('Please enter your name.').waitFor();
 await p.getByLabel('Or choose your area').selectOption('Bindapur'); await p.getByLabel('Flat or house number, street').fill('B-12, ground floor');
