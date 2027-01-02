@@ -8,6 +8,13 @@ pack() { # version, extra code
   node -e "const f=require('fs'),p=JSON.parse(f.readFileSync('package.json'));p.version='$1';f.writeFileSync('package.json',JSON.stringify(p,null,2))"
   node scripts/build.mjs --native --wa; node test-phone/patch.mjs "$1" "$2"
 }
+if [ -n "${REAL:-}" ]; then # an older app that must fetch the published update from GitHub itself
+  node -e "const f=require('fs'),p=JSON.parse(f.readFileSync('package.json'));p.version='1.2.9';f.writeFileSync('package.json',JSON.stringify(p,null,2))"
+  node scripts/build.mjs --native --wa
+  node -e "const f=require('fs'),c=JSON.parse(f.readFileSync('capacitor.config.json'));c.android.webContentsDebuggingEnabled=true;f.writeFileSync('capacitor.config.json',JSON.stringify(c))"
+  npx cap sync android; sed -i 's/versionName "[0-9.]*"/versionName "1.2.9"/' android/app/build.gradle
+  (cd android && ./gradlew --no-daemon -q assembleDebug); cp android/app/build/outputs/apk/debug/app-debug.apk "$W/test.apk"; exit 0
+fi
 for v in 9.0.1 9.0.2; do
   x=""; if [ $v = 9.0.2 ]; then x='throw new Error("broken on purpose");'; fi
   pack $v "$x"; (cd dist/native && zip -qr9X "$W/srv/app/update/rangat-$v.zip" .)

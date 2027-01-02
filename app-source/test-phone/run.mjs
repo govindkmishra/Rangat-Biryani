@@ -23,6 +23,15 @@ const tap = (sel, text) => js(`(()=>{const e=[...document.querySelectorAll(${JSO
 const type = (label, v) => js(`(()=>{const l=[...document.querySelectorAll('label')].find((x)=>x.textContent.trim().startsWith(${JSON.stringify(label)}));const i=l&&l.querySelector('input,select,textarea');if(!i)return false;const p=Object.getPrototypeOf(i);Object.getOwnPropertyDescriptor(p,'value').set.call(i,${JSON.stringify(v)});i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}));return true})()`);
 const step = (s) => console.log('ok  ' + s);
 
+if (process.env.REAL) { // the published update, over the internet, from GitHub
+  const now = JSON.parse(readFileSync('../app/update/update.json')).version, U = 'Capacitor.Plugins.CapacitorUpdater';
+  adb('install', '-r', `${W}/test.apk`); open(); await until('the menu', () => { if (!sh(`pidof ${PKG} || true`).trim()) open(); return js(`!!document.querySelector('.dish')`); }, 180);
+  console.log('ok  older app open, on', await js(`${U}.current().then((x)=>x.bundle.version+' / '+x.native)`));
+  await until(now + ' downloaded', () => { if (!sh(`pidof ${PKG} || true`).trim()) open(); return js(`${U}.list().then((x)=>x.bundles.some((b)=>b.version==='${now}'&&b.status!=='downloading'&&b.status!=='error'))`); }, 150);
+  console.log('ok  downloaded', now, 'from GitHub'); close(); await wait(2000); open();
+  await until('running ' + now, () => { if (!sh(`pidof ${PKG} || true`).trim()) open(); return js(`${U}.current().then((x)=>x.bundle.version==='${now}'&&x.bundle.status==='success'&&!!document.querySelector('.dish'))`); }, 90);
+  shot('real-update'); console.log('ok  next fresh start runs', now); console.log('PHONE TEST PASSED'); process.exit(0);
+}
 if (process.env.WATCH) { // only opens an app and watches whether it, or Android itself, stops
   adb('install', '-r', process.env.WATCH === 'live' ? '../app/Rangat-Biryani.apk' : `${W}/test.apk`); open(); await wait(15000);
   const ids = () => sh(`echo app=$(pidof ${PKG}) android=$(pidof system_server) display=$(pidof surfaceflinger) graphics=$(pidof android.hardware.graphics.composer3-service.ranchu) desktop=$(pidof com.android.systemui)`).trim();

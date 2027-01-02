@@ -10,8 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     defaults: { run: { working-directory: app-source } }
-    strategy: { fail-fast: false, matrix: { run: [open 1, closed 1] } }
-    env: { ANDROID_AVD_HOME: /home/runner/.android/avd, CLOSED: "${{ startsWith(matrix.run, 'closed') && '1' || '' }}", WATCH: "${{ startsWith(matrix.run, 'new') && 'new' || startsWith(matrix.run, 'live') && 'live' || '' }}" }
+    strategy: { fail-fast: false, matrix: { run: [open 1, closed 1, real 1, real 2] } }
+    env: { ANDROID_AVD_HOME: /home/runner/.android/avd, CLOSED: "${{ startsWith(matrix.run, 'closed') && '1' || '' }}", REAL: "${{ startsWith(matrix.run, 'real') && '1' || '' }}", WATCH: "${{ startsWith(matrix.run, 'new') && 'new' || startsWith(matrix.run, 'live') && 'live' || '' }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
